@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e3a8a">
+<title>Petit à petit — Konjugasi &amp; Tata Bahasa 🇫🇷</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bleu:#1e3a8a;--bleu2:#3b5bdb;--rouge:#e11d48;--rose:#fde2ea;--ciel:#e7efff;--ok:#16a34a;--ko:#dc2626;--txt:#1f2937;--mut:#6b7280;--card:#fff;--bg:#f6f4fb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);font-size:17px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--ciel);color:var(--bleu);font-weight:600;transition:transform .08s}
+button:active{transform:scale(.96)}
+button.pri{background:var(--bleu2);color:#fff}
+button.red{background:var(--rouge);color:#fff}
+button.ghost{background:transparent;color:var(--bleu2)}
+button.sm{padding:6px 10px;font-size:15px;border-radius:10px}
+#top{position:sticky;top:0;z-index:10;background:var(--bleu);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px #0002}
+#top .logo{font-weight:800;font-size:19px;cursor:pointer}
+#top .logo span{color:#ffb4c3}
+#top .sp{flex:1}
+#top button{background:#ffffff22;color:#fff;padding:6px 10px;font-size:14px}
+#app{max-width:820px;margin:0 auto;padding:16px 14px 110px}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 2px 10px #1e3a8a12}
+h1{font-size:26px;margin:6px 0 4px}h2{font-size:21px;margin:4px 0 10px}h3{margin:14px 0 6px;color:var(--bleu)}
+.mut{color:var(--mut);font-size:15px}
+.intro{background:var(--ciel);border-radius:14px;padding:12px 14px;margin:8px 0 12px;line-height:1.5}
+.rule{background:#fff7e6;border-left:5px solid #f59e0b;border-radius:10px;padding:10px 14px;margin:10px 0;line-height:1.5}
+.trap{background:#fee2e2;border-left:5px solid var(--ko);border-radius:10px;padding:10px 14px;margin:10px 0;line-height:1.5}
+.lesson p,.lesson li{line-height:1.55}
+.fr{color:var(--bleu);font-weight:700}
+table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+table.t th{background:var(--ciel);color:var(--bleu);text-align:left;padding:6px 8px}
+table.t td{padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0}
+.cj{background:#fff;border:2px solid #dbe3ff;border-radius:14px;padding:8px 12px;break-inside:avoid}
+.cj .h{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--rouge)}
+.cj .m{font-size:13.5px;color:var(--mut);margin-bottom:4px}
+.cj div.r{font-size:15.5px;line-height:1.5}
+.cj b{color:var(--bleu)}
+.spk{background:none;padding:2px 6px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:#fff;border:2px solid #dbe3ff;border-radius:16px;padding:10px;text-align:left;color:var(--txt);font-weight:500;display:flex;flex-direction:column;gap:2px;min-height:96px}
+.tile .n{font-size:13px;color:var(--mut)}
+.tile .ti{font-weight:700;font-size:15px}
+.tile .st{font-size:13.5px;margin-top:auto}
+.tile.pass{border-color:var(--ok);background:#f0fdf4}
+.tile.redo{border-color:var(--rouge);background:#fff1f2}
+.bar{height:10px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bleu2),var(--rouge));border-radius:9px}
+.q{background:#fff;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 6px #1e3a8a10}
+.q .num{font-size:13px;color:var(--mut);font-weight:700}
+.q .s{font-size:19px;margin:6px 0;line-height:1.6}
+input.b{font:inherit;font-size:18px;padding:4px 8px;border:0;border-bottom:3px solid var(--bleu2);background:var(--ciel);border-radius:8px 8px 0 0;width:9.5em;max-width:100%;color:var(--bleu);font-weight:700}
+input.w{width:100%;font:inherit;font-size:18px;padding:10px;border-radius:12px;border:2px solid #c7d2fe;margin-top:6px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts button{background:#fff;border:2px solid #dbe3ff;color:var(--txt);text-align:left;font-weight:500;padding:12px}
+.opts button.sel{border-color:var(--bleu2);background:var(--ciel);font-weight:700}
+.tabq{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin-top:8px}
+.tabq label{font-weight:700;color:var(--mut);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:8px;border-radius:14px;margin-top:6px}
+.chips.ans{background:var(--ciel);border:2px dashed #a5b4fc}
+.chips button{background:#fff;border:2px solid #c7d2fe;color:var(--txt)}
+.hint{background:#fdf2f8;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.nohelp{background:#1f2937;color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.res{border-radius:16px;padding:12px 14px;margin:10px 0;background:#fff;border-left:6px solid var(--ok)}
+.res.ko{border-left-color:var(--ko);background:#fff7f7}
+.res .you{font-size:15px;color:var(--mut)}
+.res .you s{color:var(--ko)}
+.res .good{color:var(--ok);font-weight:700}
+.res .exp{background:#fff7e6;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:15px;line-height:1.5}
+.big{font-size:52px;font-weight:800;text-align:center}
+.center{text-align:center}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+#kb{position:fixed;left:0;right:0;bottom:0;background:#1e3a8aee;padding:6px;display:none;justify-content:center;flex-wrap:wrap;gap:5px;z-index:20}
+#kb button{background:#fff;color:var(--bleu);padding:6px 0;width:38px;font-size:18px;border-radius:8px}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:50;padding:12px}
+.modal .card{max-width:780px;width:100%;max-height:92vh;overflow:auto;margin:0}
+.confetti{position:fixed;top:-40px;font-size:28px;z-index:98;animation:fall 2.2s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media print{#top,#kb,.noprint,.spk{display:none!important}body{background:#fff;font-size:13px}.card{box-shadow:none;border:1px solid #ddd;padding:10px}#app{padding:0;max-width:none}}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="app"></div>
+<div id="kb"></div>
+<div id="toast"></div>
+<script>
+/* =====================================================================
+   PETIT À PETIT — Revisi: konjugasi (présent) & tata bahasa dasar
+   Self-contained page: works offline (file:// or cached by the service worker).
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="petitapetit_revisi_v1";
+let P={};try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+const MAXERR=0.20;
+
+/* ----------------------------- Verbs ----------------------------- */
+/* inf: [meaning (id), present forms je..ils, group, reflexive?, alternatives {index:[forms]}] */
+const V={
+"être":["ada / adalah / menjadi",["suis","es","est","sommes","êtes","sont"],3],
+"avoir":["punya / memiliki",["ai","as","a","avons","avez","ont"],3],
+"aller":["pergi",["vais","vas","va","allons","allez","vont"],3],
+"faire":["membuat / melakukan",["fais","fais","fait","faisons","faites","font"],3],
+"aimer":["suka / cinta",["aime","aimes","aime","aimons","aimez","aiment"],1],
+"arriver":["tiba / datang",["arrive","arrives","arrive","arrivons","arrivez","arrivent"],1],
+"assister":["menghadiri (assister à)",["assiste","assistes","assiste","assistons","assistez","assistent"],1],
+"changer":["mengubah / berganti",["change","changes","change","changeons","changez","changent"],1],
+"commencer":["mulai",["commence","commences","commence","commençons","commencez","commencent"],1],
+"danser":["menari",["danse","danses","danse","dansons","dansez","dansent"],1],
+"demander":["meminta / bertanya",["demande","demandes","demande","demandons","demandez","demandent"],1],
+"donner":["memberi",["donne","donnes","donne","donnons","donnez","donnent"],1],
+"écouter":["mendengarkan",["écoute","écoutes","écoute","écoutons","écoutez","écoutent"],1],
+"fermer":["menutup",["ferme","fermes","ferme","fermons","fermez","ferment"],1],
+"laver":["mencuci",["lave","laves","lave","lavons","lavez","lavent"],1],
+"manger":["makan",["mange","manges","mange","mangeons","mangez","mangent"],1],
+"parler":["berbicara",["parle","parles","parle","parlons","parlez","parlent"],1],
+"payer":["membayar",["paie","paies","paie","payons","payez","paient"],1,0,{0:["paye"],1:["payes"],2:["paye"],5:["payent"]}],
+"penser":["berpikir (penser à = memikirkan)",["pense","penses","pense","pensons","pensez","pensent"],1],
+"rencontrer":["bertemu (dengan)",["rencontre","rencontres","rencontre","rencontrons","rencontrez","rencontrent"],1],
+"s'arrêter":["berhenti",["arrête","arrêtes","arrête","arrêtons","arrêtez","arrêtent"],1,1],
+"se promener":["jalan-jalan",["promène","promènes","promène","promenons","promenez","promènent"],1,1],
+"finir":["menyelesaikan / selesai",["finis","finis","finit","finissons","finissez","finissent"],2],
+"dormir":["tidur",["dors","dors","dort","dormons","dormez","dorment"],3],
+"partir":["berangkat / pergi",["pars","pars","part","partons","partez","partent"],3],
+"ouvrir":["membuka",["ouvre","ouvres","ouvre","ouvrons","ouvrez","ouvrent"],3],
+"attendre":["menunggu",["attends","attends","attend","attendons","attendez","attendent"],3],
+"répondre":["menjawab",["réponds","réponds","répond","répondons","répondez","répondent"],3],
+"prendre":["mengambil / naik (bus…)",["prends","prends","prend","prenons","prenez","prennent"],3],
+"mettre":["menaruh / memakai (baju)",["mets","mets","met","mettons","mettez","mettent"],3],
+"boire":["minum",["bois","bois","boit","buvons","buvez","boivent"],3],
+"écrire":["menulis",["écris","écris","écrit","écrivons","écrivez","écrivent"],3],
+"vivre":["hidup / tinggal",["vis","vis","vit","vivons","vivez","vivent"],3],
+"voir":["melihat",["vois","vois","voit","voyons","voyez","voient"],3],
+"savoir":["tahu / bisa (kemampuan)",["sais","sais","sait","savons","savez","savent"],3],
+"vouloir":["mau / ingin",["veux","veux","veut","voulons","voulez","veulent"],3],
+"recevoir":["menerima",["reçois","reçois","reçoit","recevons","recevez","reçoivent"],3],
+"connaître":["kenal / mengenal",["connais","connais","connaît","connaissons","connaissez","connaissent"],3],
+"plaire":["menyenangkan (ça me plaît = aku suka)",["plais","plais","plaît","plaisons","plaisez","plaisent"],3],
+"tenir":["memegang",["tiens","tiens","tient","tenons","tenez","tiennent"],3],
+};
+const PR=["je","tu","il / elle / on","nous","vous","ils / elles"];
+const RF=["me","te","se","nous","vous","se"];
+const vow=s=>/^[aeéèêiîoôuhœ]/i.test(s);
+function labels(inf){const v=V[inf];return v[1].map((f,i)=>{
+  if(v[3]){const r=RF[i];const p=i==0?"je":i==1?"tu":i==2?"il":i==3?"nous":i==4?"vous":"ils";
+    return p+" "+(vow(f)&&r.length==2?r[0]+"'":r+" ")}
+  return i==0&&vow(f)?"j'":PR[i]+" "}).map(s=>s.endsWith("'")?s:s.trimEnd()+" ")}
+function full(inf,i){return labels(inf)[i]+V[inf][1][i]}
+function conjLine(inf){return V[inf][1].map((f,i)=>full(inf,i).replace(" / elle / on","").replace(" / elles","")).join(", ")}
+
+/* ----------------------------- Speech (offline voices when available) ----------------------------- */
+let VOICE=null;function pickVoice(){const vs=speechSynthesis.getVoices();VOICE=vs.find(v=>/^fr(-|_)FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang))||null}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!window.speechSynthesis)return toast("Suara tidak tersedia di browser ini");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fr-FR";if(VOICE)u.voice=VOICE;u.rate=.85;speechSynthesis.speak(u)}
+function sayConj(inf){say(V[inf][1].map((f,i)=>full(inf,i).replace(" / elle / on","").replace(" / elles","")).join(". "))}
+
+/* ----------------------------- Lesson content ----------------------------- */
+function cj(inf){const v=V[inf];return `<div class="cj"><div class="h"><span>${inf}</span><button class="spk" onclick="sayConj('${inf.replace("'","\\'")}')" title="Dengarkan">🔊</button></div>
+  <div class="m">${esc(v[0])}</div><div class="r">${v[1].map((f,i)=>`${esc(labels(inf)[i])}<b>${esc(f)}</b>`).join("<br>")}</div></div>`}
+const G1=["aimer","arriver","assister","changer","commencer","danser","demander","donner","écouter","fermer","laver","manger","parler","payer","penser","rencontrer"];
+const G3=["attendre","répondre","prendre","mettre","boire","écrire","vivre","dormir","partir","ouvrir","voir","savoir","vouloir","recevoir","connaître","plaire","tenir"];
+
+function lessonA(){return `<div class="lesson">
+<h1>📘 Pelajaran A — Konjugasi (le présent)</h1>
+<div class="mut">Ringkasan pelajaran dengan Mama · bisa dibaca tanpa internet</div>
+
+<h3>1. Apa itu konjugasi?</h3>
+<div class="intro">Dalam bahasa Indonesia kata kerja <b>tidak pernah berubah</b>: <i>saya makan, kamu makan, mereka makan</i>.<br>
+Dalam bahasa Prancis kata kerja <b>berubah</b> sesuai dengan <b>siapa</b> yang melakukannya: <span class="fr">je mange, nous mangeons, ils mangent</span>. Perubahan ini disebut <b>konjugasi</b>.<br>
+Bentuk dasar (seperti di kamus) disebut <b>infinitif</b>: <span class="fr">manger</span> = makan.</div>
+<p><b>Le présent</b> (kala kini) dipakai untuk:</p>
+<ul><li>sekarang: <span class="fr">Je mange.</span> = Aku (sedang) makan.</li>
+<li>kebiasaan: <span class="fr">Je mange à midi.</span> = Aku makan jam 12 siang.</li>
+<li>masa depan dekat: <span class="fr">Je pars demain.</span> = Aku berangkat besok.</li></ul>
+
+<h3>2. Kata ganti subjek (siapa?)</h3>
+<table class="t"><tr><th>Français</th><th>Indonesia</th><th>Catatan</th></tr>
+<tr><td class="fr">je (j')</td><td>aku / saya</td><td><b>j'</b> di depan vokal atau h: <span class="fr">j'aime, j'ai</span></td></tr>
+<tr><td class="fr">tu</td><td>kamu</td><td>akrab: keluarga, teman</td></tr>
+<tr><td class="fr">il</td><td>dia (laki-laki)</td><td>juga untuk benda laki-laki (le livre → il)</td></tr>
+<tr><td class="fr">elle</td><td>dia (perempuan)</td><td>juga untuk benda perempuan (la maison → elle)</td></tr>
+<tr><td class="fr">on</td><td>kita (sehari-hari) / orang</td><td>kata kerjanya seperti <b>il</b>: <span class="fr">on mange</span></td></tr>
+<tr><td class="fr">nous</td><td>kami / kita</td><td></td></tr>
+<tr><td class="fr">vous</td><td>kalian / Anda</td><td>banyak orang, <b>atau</b> 1 orang yang dihormati</td></tr>
+<tr><td class="fr">ils</td><td>mereka (laki-laki / campuran)</td><td>1 laki-laki di dalam grup → ils</td></tr>
+<tr><td class="fr">elles</td><td>mereka (semua perempuan)</td><td></td></tr></table>
+
+<h3>3. Tiga kelompok kata kerja</h3>
+<ul><li><b>Grup 1</b>: infinitif berakhiran <b>-ER</b> (paling banyak, beraturan). <i>Kecuali <span class="fr">aller</span> — tidak beraturan!</i></li>
+<li><b>Grup 2</b>: berakhiran <b>-IR</b> dengan <span class="fr">nous …issons</span> seperti <span class="fr">finir</span>.</li>
+<li><b>Grup 3</b>: tidak beraturan → harus <b>dihafal</b> (être, avoir, faire, prendre…).</li></ul>
+
+<h3>4. Grup 1: verba -ER</h3>
+<div class="rule">Hapus <b>-er</b>, lalu tambahkan akhiran: <b>je -e · tu -es · il -e · nous -ons · vous -ez · ils -ent</b><br>
+parl<s>er</s> → je parl<b>e</b>, tu parl<b>es</b>, il parl<b>e</b>, nous parl<b>ons</b>, vous parl<b>ez</b>, ils parl<b>ent</b></div>
+<div class="rule">🔊 <b>Rahasia pelafalan</b>: <span class="fr">parle, parles, parle, parlent</span> dibaca <b>sama</b> [parl]! Akhiran -e, -es, -ent <b>tidak dibaca</b>. Hanya <b>nous</b> (-ons [on]) dan <b>vous</b> (-ez [é]) yang terdengar berbeda.</div>
+<div class="cg">${G1.map(cj).join("")}</div>
+<div class="trap">⚠️ <b>Ejaan khusus</b> (hanya untuk <b>nous</b>):<br>
+• <span class="fr">manger → nous mang<b>e</b>ons</span>, <span class="fr">changer → nous chang<b>e</b>ons</span> (tambah e supaya g tetap dibaca [j])<br>
+• <span class="fr">commencer → nous commen<b>ç</b>ons</span> (c → ç supaya tetap dibaca [s])<br>
+• <span class="fr">payer → je paie / je paye</span> (dua-duanya benar), <span class="fr">nous payons</span><br>
+• <span class="fr">je</span> → <span class="fr">j'</span> di depan vokal: <span class="fr">j'aime, j'arrive, j'écoute, j'assiste</span></div>
+
+<h3>5. Grup 2: finir</h3>
+<div class="rule">Akhiran: <b>-is · -is · -it · -issons · -issez · -issent</b></div>
+<div class="cg">${cj("finir")}</div>
+
+<h3>6. Grup 3: tidak beraturan</h3>
+<p>👑 <b>Empat raja</b> — yang paling penting, hafalkan dulu:</p>
+<div class="cg">${["être","avoir","aller","faire"].map(cj).join("")}</div>
+<div class="trap">⚠️ <span class="fr">vous <b>faites</b></span> (bukan "faisez") · <span class="fr">vous <b>êtes</b></span> · <span class="fr">ils <b>font</b>, ils <b>vont</b>, ils <b>ont</b>, ils <b>sont</b></span> — dibaca berbeda! [fon], [von], [on], [son]</div>
+<p>Yang lain:</p>
+<div class="cg">${G3.map(cj).join("")}</div>
+<div class="rule">🧩 <b>Pola yang membantu</b><br>
+• Hampir semua verba grup 3: <b>je -s · tu -s · il -t</b> (atau <b>-d</b> untuk -dre: <span class="fr">il attend, il répond, il prend</span>)<br>
+• <span class="fr">dormir, partir</span>: huruf sebelum -ir hilang di tunggal: <span class="fr">je dor<b>s</b>, je par<b>s</b></span> tapi <span class="fr">nous dor<b>m</b>ons, nous par<b>t</b>ons</span><br>
+• <span class="fr">ouvrir</span> berakhiran seperti grup 1: <span class="fr">j'ouvre, tu ouvres, il ouvre</span><br>
+• <b>Pola "sepatu bot"</b> 👢: je, tu, il, ils berubah — nous, vous tetap dekat infinitif: <span class="fr">je bois / nous buvons / ils boivent</span>, <span class="fr">je veux / nous voulons / ils veulent</span>, <span class="fr">je reçois / nous recevons / ils reçoivent</span><br>
+• <span class="fr">savoir</span> = tahu (informasi, kemampuan: <i>je sais nager</i> = aku bisa berenang) · <span class="fr">connaître</span> = kenal (orang, tempat: <i>je connais Paris</i>)</div>
+
+<h3>7. Verba refleksif (se / s')</h3>
+<div class="intro">Beberapa kata kerja punya kata ganti tambahan <b>me, te, se, nous, vous, se</b> (pelakunya melakukan untuk dirinya sendiri).<br>
+<span class="fr">se promener</span> = jalan-jalan, <span class="fr">s'arrêter</span> = berhenti. Di depan vokal: <b>m', t', s'</b>.</div>
+<div class="cg">${cj("se promener")}${cj("s'arrêter")}</div>
+<div class="trap">⚠️ <span class="fr">je me prom<b>è</b>ne</span> (è) tapi <span class="fr">nous nous prom<b>e</b>nons, vous vous prom<b>e</b>nez</span> (e tanpa aksen). Dan <b>nous nous</b>, <b>vous vous</b> — dua kali!</div>
+
+<h3>8. Kamus kecil (40 kata kerja)</h3>
+<table class="t"><tr><th>Infinitif</th><th>Arti</th><th>je / j'…</th></tr>
+${Object.keys(V).sort((a,b)=>a.replace(/^(s'|se )/,"").localeCompare(b.replace(/^(s'|se )/,""),"fr")).map(k=>`<tr><td class="fr">${esc(k)}</td><td>${esc(V[k][0])}</td><td>${esc(full(k,0))}</td></tr>`).join("")}</table>
+
+<h3>9. Tips menghafal 🧠</h3>
+<ul><li>Ucapkan keras-keras 6 bentuk seperti lagu: <i>je suis, tu es, il est…</i> (tekan 🔊 untuk mendengar).</li>
+<li>Tulis 1 tabel setiap pagi tanpa melihat, lalu periksa.</li>
+<li>Buat kalimat tentang hidupmu: <span class="fr">Je vis en France. J'aime la musique. Je ne parle pas encore bien français !</span></li></ul>
+</div>`}
+
+function lessonB(){return `<div class="lesson">
+<h1>📗 Pelajaran B — Tata bahasa dasar</h1>
+<div class="mut">Kata ganti orang · posesif · demonstratif · kalimat negatif</div>
+
+<h3>1. Kata ganti orang (pronoms personnels)</h3>
+<p><b>a) Subjek</b> — siapa yang melakukan: <span class="fr">je, tu, il, elle, on, nous, vous, ils, elles</span> (lihat Pelajaran A, bagian 2).</p>
+<div class="trap">⚠️ Dalam bahasa Prancis <b>semua benda punya gender</b>. <span class="fr">le livre</span> (buku, lk) → <span class="fr">il</span>; <span class="fr">la maison</span> (rumah, pr) → <span class="fr">elle</span>. Grup campuran → <span class="fr">ils</span>.</div>
+<p><b>b) Tonik</b> (bentuk kuat):</p>
+<table class="t"><tr><th>subjek</th><th>tonik</th><th>subjek</th><th>tonik</th></tr><tr><td>je</td><td class="fr">moi</td><td>nous</td><td class="fr">nous</td></tr><tr><td>tu</td><td class="fr">toi</td><td>vous</td><td class="fr">vous</td></tr><tr><td>il</td><td class="fr">lui</td><td>ils</td><td class="fr">eux</td></tr><tr><td>elle</td><td class="fr">elle</td><td>elles</td><td class="fr">elles</td></tr></table>
+<ul><li>sesudah kata depan: <span class="fr">avec moi</span> (denganku), <span class="fr">pour toi</span> (untukmu), <span class="fr">chez lui</span> (di rumahnya)</li>
+<li>untuk penekanan: <span class="fr">Moi, je suis indonésienne.</span> = Kalau aku, aku orang Indonesia.</li>
+<li>sesudah c'est: <span class="fr">C'est moi !</span> · jawaban pendek: <span class="fr">Et toi ? — Moi aussi.</span></li></ul>
+<p><b>c) Refleksif</b>: <span class="fr">me, te, se, nous, vous, se</span> → <span class="fr">je me promène, il s'arrête</span>.</p>
+<p><b>d) Objek</b> (sekilas): <span class="fr">me, te, le, la, nous, vous, les</span> — diletakkan <b>sebelum</b> kata kerja:
+<span class="fr">Je <b>le</b> vois.</span> = Aku melihat<b>nya</b> (lk). <span class="fr">Je <b>t'</b>aime.</span> = Aku mencintai<b>mu</b>.</p>
+
+<h3>2. Adjektiva posesif (mon, ma, mes…) = -ku, -mu, -nya</h3>
+<table class="t"><tr><th>pemilik</th><th>benda lk</th><th>benda pr</th><th>jamak</th><th>Indonesia</th></tr>
+<tr><td>je</td><td class="fr">mon</td><td class="fr">ma</td><td class="fr">mes</td><td>-ku / saya</td></tr>
+<tr><td>tu</td><td class="fr">ton</td><td class="fr">ta</td><td class="fr">tes</td><td>-mu</td></tr>
+<tr><td>il / elle</td><td class="fr">son</td><td class="fr">sa</td><td class="fr">ses</td><td>-nya</td></tr>
+<tr><td>nous</td><td class="fr" colspan="2">notre</td><td class="fr">nos</td><td>kami</td></tr>
+<tr><td>vous</td><td class="fr" colspan="2">votre</td><td class="fr">vos</td><td>kalian / Anda</td></tr>
+<tr><td>ils / elles</td><td class="fr" colspan="2">leur</td><td class="fr">leurs</td><td>mereka</td></tr></table>
+<div class="trap">⚠️ <b>Aturan paling penting</b>: gender mengikuti <b>BENDA</b>, bukan pemilik!<br>
+<span class="fr">Paul aime <b>sa</b> mère.</span> (Paul laki-laki, tapi mère perempuan → sa)<br>
+<span class="fr">Marie aime <b>son</b> père.</span> (Marie perempuan, tapi père laki-laki → son)<br>
+Jadi <span class="fr">sa mère</span> = ibunya — ibu dia (laki-laki atau perempuan).</div>
+<div class="rule">Di depan vokal, <b>ma/ta/sa → mon/ton/son</b> (supaya enak diucapkan): <span class="fr">mon amie, ton école, son histoire</span>.</div>
+
+<h3>3. Pronomina posesif (le mien…) = punyaku, punyamu</h3>
+<p>Menggantikan "posesif + benda": <span class="fr">C'est mon livre → C'est <b>le mien</b>.</span> (Itu punyaku.)</p>
+<table class="t"><tr><th></th><th>lk</th><th>pr</th><th>lk jamak</th><th>pr jamak</th></tr>
+<tr><td>punyaku</td><td class="fr">le mien</td><td class="fr">la mienne</td><td class="fr">les miens</td><td class="fr">les miennes</td></tr>
+<tr><td>punyamu</td><td class="fr">le tien</td><td class="fr">la tienne</td><td class="fr">les tiens</td><td class="fr">les tiennes</td></tr>
+<tr><td>punya dia</td><td class="fr">le sien</td><td class="fr">la sienne</td><td class="fr">les siens</td><td class="fr">les siennes</td></tr>
+<tr><td>punya kami</td><td class="fr">le nôtre</td><td class="fr">la nôtre</td><td class="fr" colspan="2">les nôtres</td></tr>
+<tr><td>punya kalian</td><td class="fr">le vôtre</td><td class="fr">la vôtre</td><td class="fr" colspan="2">les vôtres</td></tr>
+<tr><td>punya mereka</td><td class="fr">le leur</td><td class="fr">la leur</td><td class="fr" colspan="2">les leurs</td></tr></table>
+<div class="rule">Sama seperti mon/ma: gender & jumlah mengikuti <b>benda</b>. <span class="fr">ma valise → la mienne</span>, <span class="fr">mes clés (pr) → les miennes</span>.</div>
+
+<h3>4. Adjektiva demonstratif (ce, cet, cette, ces) = ini / itu</h3>
+<table class="t"><tr><th>lk</th><th>lk + vokal/h</th><th>pr</th><th>jamak</th></tr>
+<tr><td class="fr">ce livre</td><td class="fr">cet ami, cet homme</td><td class="fr">cette maison, cette école</td><td class="fr">ces livres, ces maisons</td></tr></table>
+<div class="rule"><b>-ci</b> = ini (dekat), <b>-là</b> = itu (jauh): <span class="fr">cette robe-ci</span> (gaun ini), <span class="fr">cette robe-là</span> (gaun itu).<br>
+Tanpa -ci/-là, <span class="fr">ce livre</span> = buku ini <b>atau</b> buku itu (konteks yang menentukan).</div>
+<div class="trap">⚠️ <span class="fr">cet</span> hanya untuk kata <b>laki-laki</b> yang mulai dengan vokal/h. Kata perempuan selalu <span class="fr">cette</span>: <span class="fr">cette école</span>.<br>
+Jangan bingung: <span class="fr">ce livre</span> (buku ini) ≠ <span class="fr">c'est un livre</span> (ini adalah buku).</div>
+
+<h3>5. Kalimat negatif (la négation)</h3>
+<div class="rule">🥪 <b>Sandwich</b>: <b>ne</b> + kata kerja + <b>pas</b><br>
+<span class="fr">Je parle → Je <b>ne</b> parle <b>pas</b>.</span> (Aku tidak berbicara.)<br>
+Di depan vokal: <b>ne → n'</b>: <span class="fr">J'aime → Je <b>n'</b>aime <b>pas</b>.</span> · <span class="fr">Tu es → Tu <b>n'</b>es <b>pas</b>.</span></div>
+<div class="rule">Verba refleksif: kata ganti tetap menempel pada kata kerja, <b>di dalam</b> sandwich:<br>
+<span class="fr">Je <b>ne</b> me promène <b>pas</b>.</span> · <span class="fr">Il <b>ne</b> s'arrête <b>pas</b>.</span></div>
+<div class="trap">⚠️ Sesudah negatif, <b>un / une / des / du / de la → de</b> (atau <b>d'</b> di depan vokal):<br>
+<span class="fr">J'ai un chat → Je n'ai pas <b>de</b> chat.</span> · <span class="fr">Il boit du café → Il ne boit pas <b>de</b> café.</span> · <span class="fr">Nous avons des amis → Nous n'avons pas <b>d'</b>amis.</span><br>
+Pengecualian: dengan <b>être</b> tidak berubah: <span class="fr">C'est un chat → Ce n'est pas <b>un</b> chat.</span></div>
+<table class="t"><tr><th>Français</th><th>Indonesia</th><th>Contoh</th></tr>
+<tr><td class="fr">ne … pas</td><td>tidak / bukan</td><td class="fr">Je ne sais pas.</td></tr>
+<tr><td class="fr">ne … jamais</td><td>tidak pernah</td><td class="fr">Je ne bois jamais de café.</td></tr>
+<tr><td class="fr">ne … plus</td><td>tidak … lagi</td><td class="fr">Il ne vit plus ici.</td></tr>
+<tr><td class="fr">ne … rien</td><td>tidak … apa-apa</td><td class="fr">Je ne vois rien.</td></tr>
+<tr><td class="fr">ne … personne</td><td>tidak … siapa pun</td><td class="fr">Je ne connais personne.</td></tr></table>
+<div class="intro">🗣️ Dalam percakapan, orang Prancis sering <b>menghilangkan "ne"</b>: <i>"Je sais pas"</i>. Kamu akan mendengarnya, tapi saat <b>menulis</b> selalu pakai <b>ne … pas</b>.<br>
+Menjawab pertanyaan negatif dengan "ya": <span class="fr">Tu n'aimes pas le chocolat ? — <b>Si</b>, j'aime le chocolat !</span></div>
+</div>`}
+
+/* ----------------------------- Exercises ----------------------------- */
+/* F fill-in (___), M multiple choice (first option = correct), T free answer, TB conjugation table, O word order */
+const F=(s,a,h,e)=>({k:"f",s,a:[].concat(a),h,e});
+const M=(s,o,h,e)=>({k:"m",s,o,a:[o[0]],h,e});
+const T=(s,a,h,e)=>({k:"t",s,a:[].concat(a),h,e});
+const TB=(v,e)=>({k:"tb",v,e});
+const O=(words,a,h,e)=>({k:"o",w:words,a:[].concat(a),h,e});
+
+const KONJ=[
+{t:"Hafalan: être & avoir",d:"Tulis bentuk kata kerja untuk setiap subjek.",q:[TB("être","être tidak beraturan, hafalkan: je suis, tu es, il est, nous sommes, vous êtes, ils sont."),TB("avoir","avoir tidak beraturan: j'ai, tu as, il a, nous avons, vous avez, ils ont. Ingat: tu <b>as</b> (avoir) ≠ tu <b>es</b> (être).")]},
+{t:"Hafalan: aller & faire",d:"Tulis bentuk kata kerja untuk setiap subjek.",q:[TB("aller","aller berakhiran -er tapi TIDAK beraturan: je vais, tu vas, il va, nous allons, vous allez, ils vont."),TB("faire","faire: je fais, tu fais, il fait, nous faisons, vous <b>faites</b> (bukan faisez), ils font.")]},
+{t:"Verba -ER (1)",d:"Lengkapi dengan bentuk yang benar.",q:[
+ F("Je ___ français. (parler)","parle","je → -e","Grup 1: je → <b>-e</b>: je parle."),
+ F("Tu ___ la musique ? (aimer)","aimes","tu → -es","tu → <b>-es</b>: tu aimes (s tidak dibaca)."),
+ F("Elle ___ avec son ami. (danser)","danse","elle = il → -e","il / elle / on → <b>-e</b>: elle danse."),
+ F("Nous ___ la radio. (écouter)","écoutons","nous → -ons","nous → <b>-ons</b>: nous écoutons."),
+ F("Vous ___ la porte. (fermer)","fermez","vous → -ez","vous → <b>-ez</b>: vous fermez."),
+ F("Ils ___ un cadeau à Marie. (donner)","donnent","ils → -ent","ils / elles → <b>-ent</b>: ils donnent (-ent tidak dibaca!)."),
+ F("J'___ à huit heures. (arriver)","arrive","j' + …-e","je → j' di depan vokal: j'arrive."),
+ F("Tu ___ ta voiture. (laver)","laves","tu → -es","tu laves."),
+ F("Elles ___ à leur famille. (penser)","pensent","elles → -ent","elles pensent. penser à = memikirkan."),
+ F("On ___ des amis au café. (rencontrer)","rencontre","on = il","<b>on</b> berkonjugasi seperti il: on rencontre."),
+]},
+{t:"Verba -ER (2): ejaan khusus",d:"Lengkapi. Hati-hati dengan ejaan!",q:[
+ F("Nous ___ du riz. (manger)","mangeons","manger + nous → ?","nous mang<b>e</b>ons: tambah e supaya g tetap dibaca [j]."),
+ F("Nous ___ la leçon. (commencer)","commençons","c → ç","nous commen<b>ç</b>ons: c → ç di depan o supaya tetap dibaca [s]."),
+ F("Nous ___ de place. (changer)","changeons","seperti manger","nous chang<b>e</b>ons (seperti mangeons)."),
+ F("Je ___ le café. (payer)",["paie","paye"],"dua bentuk benar","payer: je paie <b>atau</b> je paye."),
+ F("Vous ___ par carte ? (payer)","payez","vous → -ez","vous payez."),
+ F("Il ___ à un concert. (assister)","assiste","il → -e","il assiste. assister à = menghadiri."),
+ F("Je ___ l'heure à la dame. (demander)","demande","je → -e","je demande."),
+ F("Ils ___ à neuf heures. (commencer)","commencent","ç hanya untuk nous","Ejaan ç hanya di depan o (nous). Ils commen<b>c</b>ent."),
+]},
+{t:"Pilih bentuk yang benar",d:"Pilih satu jawaban.",q:[
+ M("Je ___ fatiguée.",["suis","es","est","sont"],"être","être: je <b>suis</b>."),
+ M("Nous ___ un chat.",["avons","avez","ont","a"],"avoir","avoir: nous <b>avons</b>."),
+ M("Ils ___ à Paris. (aller)",["vont","vas","allons","va"],"aller","aller: ils <b>vont</b>."),
+ M("Vous ___ quoi ? (faire)",["faites","faisez","faisons","font"],"faire — tidak beraturan","vous <b>faites</b> — tidak beraturan, bukan 'faisez'."),
+ M("Tu ___ de l'eau. (boire)",["bois","boit","buvez","boivent"],"tu → -s","boire: tu <b>bois</b>."),
+ M("Elle ___ son devoir. (finir)",["finit","finis","finissent","finir"],"il/elle → -it","finir: il / elle fin<b>it</b>."),
+ M("J'___ mon ami. (attendre)",["attends","attend","attendons","attende"],"je → -s","attendre: j'attend<b>s</b> (il attend tanpa s)."),
+ M("Ils ___ en France. (vivre)",["vivent","vivons","vis","vit"],"ils → -ent","vivre: ils viv<b>ent</b>."),
+]},
+{t:"Arti kata kerja (FR → ID)",d:"Pilih arti yang benar.",q:[
+ M("attendre = ?",["menunggu","mendengarkan","tiba","mengambil"],null,"attendre = menunggu (attention: bukan 'attend' bahasa Inggris = menghadiri)."),
+ M("assister (à) = ?",["menghadiri","membantu","menunggu","berhenti"],null,"assister à un concert = menghadiri konser."),
+ M("dormir = ?",["tidur","makan","menari","tinggal"],null,"dormir = tidur."),
+ M("écrire = ?",["menulis","mendengarkan","membaca","menjawab"],null,"écrire = menulis. écouter = mendengarkan."),
+ M("ouvrir = ?",["membuka","menutup","menerima","memberi"],null,"ouvrir = membuka. fermer = menutup."),
+ M("savoir = ?",["tahu","kenal","melihat","mau"],null,"savoir = tahu (informasi). connaître = kenal (orang/tempat)."),
+ M("connaître = ?",["kenal","tahu","bertemu","berpikir"],null,"connaître = kenal. rencontrer = bertemu."),
+ M("recevoir = ?",["menerima","memberi","meminta","membayar"],null,"recevoir = menerima. donner = memberi."),
+ M("tenir = ?",["memegang","menunggu","mengambil","menaruh"],null,"tenir = memegang. mettre = menaruh / memakai."),
+ M("s'arrêter = ?",["berhenti","jalan-jalan","berangkat","tiba"],null,"s'arrêter = berhenti. se promener = jalan-jalan."),
+]},
+{t:"Arti kata kerja (ID → FR)",d:"Tulis infinitif dalam bahasa Prancis.",q:[
+ F("makan → ___","manger","m…","makan = manger."),
+ F("minum → ___","boire","b…","minum = boire."),
+ F("menari → ___","danser","d…","menari = danser."),
+ F("mencuci → ___","laver","l…","mencuci = laver."),
+ F("menjawab → ___","répondre","r…","menjawab = répondre."),
+ F("berangkat → ___","partir","p…","berangkat = partir."),
+ F("mau / ingin → ___","vouloir","v…","mau = vouloir."),
+ F("berpikir → ___","penser","p…","berpikir = penser."),
+ F("melihat → ___","voir","v…","melihat = voir."),
+ F("mulai → ___","commencer","c…","mulai = commencer."),
+]},
+{t:"Verba -IR: finir, dormir, partir, ouvrir",d:"Lengkapi dengan bentuk yang benar.",q:[
+ F("Je ___ mes devoirs. (finir)","finis","-is","finir: je fin<b>is</b>, tu finis, il finit."),
+ F("Nous ___ à 18 heures. (finir)","finissons","-issons","nous fin<b>issons</b> (grup 2)."),
+ F("Ils ___ le film. (finir)","finissent","-issent","ils fin<b>issent</b>."),
+ F("Le bébé ___ bien. (dormir)","dort","il → -t, tanpa m","dormir: je dors, tu dors, il <b>dort</b> — m hilang di tunggal."),
+ F("Vous ___ beaucoup ! (dormir)","dormez","vous → -ez","vous dormez (m kembali di nous/vous/ils)."),
+ F("Je ___ demain. (partir)","pars","tanpa t","partir: je <b>pars</b>, tu pars, il part."),
+ F("Le train ___ à midi. (partir)","part","il → -t","il / le train <b>part</b>."),
+ F("Tu ___ la fenêtre ? (ouvrir)","ouvres","seperti -ER","ouvrir berakhiran seperti grup 1: tu ouvr<b>es</b>."),
+ F("J'___ la porte. (ouvrir)","ouvre","seperti -ER","j'ouvr<b>e</b>."),
+ F("Ils ___ le magasin à 9 heures. (ouvrir)","ouvrent","ils → -ent","ils ouvr<b>ent</b>."),
+]},
+{t:"Verba -RE: attendre, prendre, mettre…",d:"Lengkapi dengan bentuk yang benar.",q:[
+ F("J'___ le bus. (attendre)","attends","j' → -s","attendre: j'attend<b>s</b>."),
+ F("Il ___ au téléphone. (répondre)","répond","il → -d","répondre: il répon<b>d</b> (tanpa s, tanpa t)."),
+ F("Nous ___ le métro. (prendre)","prenons","tanpa d","prendre: nous pre<b>nons</b> (d hilang)."),
+ F("Ils ___ le petit déjeuner. (prendre)","prennent","nn","ils pre<b>nn</b>ent — dua n!"),
+ F("Je ___ mon manteau. (mettre)","mets","-s","mettre: je met<b>s</b>, il met, nous mettons."),
+ F("Tu ___ en Indonésie ? (vivre)","vis","-s","vivre: je vis, tu <b>vis</b>, il vit."),
+ F("Elle ___ une lettre. (écrire)","écrit","-t","écrire: j'écris, tu écris, elle écri<b>t</b>."),
+ F("Nous ___ du thé. (boire)","buvons","bu…","boire: nous <b>buvons</b> (pola sepatu bot)."),
+ F("Vous ___ un message ? (écrire)","écrivez","v muncul","écrire: nous écri<b>v</b>ons, vous écri<b>v</b>ez, ils écri<b>v</b>ent."),
+ F("Ça me ___ beaucoup ! (plaire)",["plaît","plait"],"il → -ît","plaire: ça me <b>plaît</b> = aku sangat suka itu."),
+]},
+{t:"voir, savoir, vouloir, recevoir, connaître, tenir",d:"Tabel lalu kalimat.",q:[
+ TB("vouloir","vouloir: je veux, tu veux, il veut, nous voulons, vous voulez, ils veulent."),
+ F("Je ___ la mer. (voir)","vois","-s","voir: je <b>vois</b>, il voit, nous voyons, ils voient."),
+ F("Nous ___ un film. (voir)","voyons","y","nous <b>voyons</b> (i → y)."),
+ F("Tu ___ nager ? (savoir)","sais","-s","savoir: je sais, tu <b>sais</b>, il sait. savoir + infinitif = bisa."),
+ F("Je ___ un cadeau. (recevoir)","reçois","ç","recevoir: je re<b>ç</b>ois (ç supaya dibaca [s])."),
+ F("Vous ___ Paris ? (connaître)","connaissez","-ss-","connaître: nous connaissons, vous conna<b>iss</b>ez."),
+ F("Il ___ la main de sa sœur. (tenir)","tient","-ie-","tenir: je tiens, tu tiens, il <b>tient</b>, ils tiennent."),
+]},
+{t:"Verba refleksif",d:"Tabel lalu kalimat. Tulis kata ganti refleksif + kata kerja (contoh: m'arrête).",q:[
+ TB("se promener","se promener: je me promène, tu te promènes, il se promène, nous nous promenons, vous vous promenez, ils se promènent."),
+ F("Je ___ devant la boulangerie. (s'arrêter)","m'arrête","me → m'","je <b>m'</b>arrête: me → m' di depan vokal."),
+ F("Le bus ___ ici. (s'arrêter)","s'arrête","se → s'","le bus (= il) <b>s'</b>arrête."),
+ F("Nous ___ dans le parc. (se promener)","nous promenons","nous … nous","nous <b>nous</b> promenons — nous dua kali, dan promenons tanpa è."),
+ F("Tu ___ au feu rouge. (s'arrêter)","t'arrêtes","te → t'","tu <b>t'</b>arrêtes."),
+]},
+{t:"Terjemahan ID → FR",d:"Terjemahkan ke bahasa Prancis.",q:[
+ T("Aku lapar.",["j'ai faim"],"avoir faim = lapar (harfiah: punya lapar)","Bahasa Prancis memakai <b>avoir</b>: J'ai faim. (bukan 'je suis faim')."),
+ T("Kami pergi ke Paris.",["nous allons à paris","on va à paris"],"aller + à","nous allons à Paris (atau: on va à Paris)."),
+ T("Dia (perempuan) minum kopi.",["elle boit du café","elle boit un café","elle boit le café","elle boit café"],"kopi = du café","elle boit du café."),
+ T("Aku tidur.",["je dors"],"dormir","dormir: je dors."),
+ T("Kalian berbicara bahasa Prancis.",["vous parlez français","vous parlez le français"],"bahasa Prancis = français","vous parlez français."),
+ T("Mereka (laki-laki) menunggu bus.",["ils attendent le bus","ils attendent un bus"],"bus = le bus","ils attendent le bus."),
+ T("Aku mau air.",["je veux de l'eau","je veux l'eau","je veux un verre d'eau","je veux un peu d'eau"],"air = l'eau","je veux de l'eau."),
+ T("Kamu tahu?",["tu sais","tu le sais","est-ce que tu sais"],"savoir","tu sais ?"),
+ T("Aku kenal Marie.",["je connais marie"],"kenal orang → connaître","orang → <b>connaître</b>: je connais Marie."),
+ T("Dia (laki-laki) menulis surat.",["il écrit une lettre","il écrit des lettres","il écrit la lettre"],"surat = une lettre","il écrit une lettre."),
+]},
+{t:"Terjemahan FR → ID",d:"Pilih terjemahan yang benar.",q:[
+ M("Nous mangeons à midi.",["Kami makan jam 12 siang.","Kami tidur jam 12 siang.","Kami pergi jam 12 siang.","Dia makan jam 12 siang."],null,"nous = kami · mangeons = makan · midi = jam 12 siang."),
+ M("Elle prend le train.",["Dia (perempuan) naik kereta.","Dia (laki-laki) naik kereta.","Mereka naik kereta.","Dia menunggu kereta."],null,"elle = dia (pr) · prendre le train = naik kereta."),
+ M("Je reçois un message.",["Aku menerima pesan.","Aku menulis pesan.","Aku mengirim pesan.","Aku menjawab pesan."],null,"recevoir = menerima."),
+ M("Vous fermez la fenêtre ?",["Anda / kalian menutup jendela?","Anda / kalian membuka jendela?","Kamu mencuci jendela?","Kalian melihat jendela?"],null,"fermer = menutup · ouvrir = membuka."),
+ M("Ils se promènent.",["Mereka jalan-jalan.","Mereka berhenti.","Kami jalan-jalan.","Mereka menari."],null,"se promener = jalan-jalan · ils = mereka."),
+ M("Tu as un frère ?",["Kamu punya saudara laki-laki?","Kamu adalah saudara laki-laki?","Kamu mau saudara laki-laki?","Kamu kenal saudara laki-laki?"],null,"tu <b>as</b> = avoir (punya) · tu <b>es</b> = être."),
+ M("Je pense à toi.",["Aku memikirkanmu.","Aku menunggumu.","Aku melihatmu.","Aku mengenalmu."],null,"penser à = memikirkan."),
+ M("On danse ?",["Kita menari?","Kami makan?","Mereka menari?","Kamu menari?"],null,"on = kita (bahasa sehari-hari)."),
+]},
+{t:"Cari kalimat yang benar",d:"Hanya SATU kalimat yang benar.",q:[
+ M("Mana yang benar?",["Je suis contente.","Je es contente.","Je est contente.","Je sommes contente."],null,"être: je <b>suis</b>."),
+ M("Mana yang benar?",["Nous faisons un gâteau.","Nous faites un gâteau.","Nous font un gâteau.","Nous faisez un gâteau."],null,"faire: nous <b>faisons</b>."),
+ M("Mana yang benar?",["J'aime le chocolat.","Je aime le chocolat.","J'aimes le chocolat.","Je aimons le chocolat."],null,"je → <b>j'</b> di depan vokal, dan je → -e: j'aime."),
+ M("Mana yang benar?",["Ils prennent le bus.","Ils prendent le bus.","Ils prenent le bus.","Ils prend le bus."],null,"prendre: ils <b>prennent</b> (nn)."),
+ M("Mana yang benar?",["Vous êtes gentils.","Vous sommes gentils.","Vous étez gentils.","Vous est gentils."],null,"être: vous <b>êtes</b>."),
+ M("Mana yang benar?",["Tu veux un thé ?","Tu voules un thé ?","Tu veut un thé ?","Tu vouloir un thé ?"],null,"vouloir: je veux, tu <b>veux</b>, il veut."),
+ M("Mana yang benar?",["Elles vont à l'école.","Elles allent à l'école.","Elles vas à l'école.","Elles allons à l'école."],null,"aller: ils / elles <b>vont</b>."),
+ M("Mana yang benar?",["Je m'arrête ici.","Je me arrête ici.","Je s'arrête ici.","Je m'arrêtes ici."],null,"je <b>m'</b>arrête: me → m' di depan vokal; je → -e."),
+]},
+{t:"Ulangan besar 🏆",d:"Campuran semua kata kerja.",q:[
+ F("Nous ___ en France. (vivre)","vivons","nous → -ons","vivre: nous vivons."),
+ F("Tu ___ 17 ans. (avoir)","as","umur → avoir","Umur memakai <b>avoir</b>: j'ai 17 ans, tu as 17 ans."),
+ F("Je ___ l'addition. (demander)","demande","je → -e","je demande l'addition = aku minta bon."),
+ F("Elles ___ la vaisselle. (faire)","font","faire","faire: ils / elles <b>font</b>."),
+ F("Vous ___ au cinéma ? (aller)","allez","aller","aller: vous <b>allez</b>."),
+ F("Le magasin ___ à 20 heures. (fermer)","ferme","il → -e","le magasin (= il) ferme."),
+ F("Je ___ à ta question. (répondre)","réponds","je → -ds","répondre: je réponds."),
+ F("Ils ___ beaucoup de cadeaux. (recevoir)","reçoivent","pola sepatu bot","recevoir: ils <b>reçoivent</b>."),
+ F("Nous ___ le chemin. (connaître)","connaissons","-ss-","connaître: nous <b>connaissons</b>."),
+ F("Tu ___ ton sac. (tenir)","tiens","-ie-","tenir: tu <b>tiens</b>."),
+ F("Ces chaussures me ___ . (plaire)","plaisent","jamak → -ent","ces chaussures (jamak = elles) → <b>plaisent</b>."),
+ F("Je ___ la voiture. (laver)","lave","je → -e","je lave."),
+]},
+];
+
+const GRAM=[
+{t:"Kata ganti subjek",d:"Pilih kata ganti yang benar.",q:[
+ M("aku / saya = ?",["je","tu","il","nous"],null,"aku = je (j' di depan vokal)."),
+ M("kamu (akrab) = ?",["tu","vous","toi","te"],null,"tu = subjek. toi = bentuk tonik (avec toi)."),
+ M("kami = ?",["nous","vous","ils","on"],null,"kami = nous."),
+ M("kalian = ?",["vous","nous","ils","tu"],null,"kalian = vous."),
+ M("Anda (sopan, 1 orang) = ?",["vous","tu","il","nous"],null,"vous juga dipakai untuk <b>1 orang</b> yang dihormati."),
+ M("dia (perempuan) = ?",["elle","il","elles","on"],null,"dia perempuan = elle."),
+ M("mereka (semua perempuan) = ?",["elles","ils","elle","vous"],null,"semua perempuan = elles."),
+ M("mereka (laki-laki + perempuan) = ?",["ils","elles","vous","on"],null,"Grup campuran → <b>ils</b> (walaupun hanya ada 1 laki-laki)."),
+ M("kita (bahasa sehari-hari, kata kerja seperti il) = ?",["on","ils","vous","tu"],null,"on = kita (sehari-hari): on mange."),
+]},
+{t:"Ganti dengan kata ganti",d:"Ganti kata yang dicetak dengan kata ganti subjek.",q:[
+ F("Marie chante. → ___ chante.","elle","perempuan","Marie = perempuan → elle."),
+ F("Paul dort. → ___ dort.","il","laki-laki","Paul = laki-laki → il."),
+ F("Paul et Marie dansent. → ___ dansent.","ils","campuran","campuran → <b>ils</b>."),
+ F("Marie et Sophie arrivent. → ___ arrivent.","elles","semua perempuan","semua perempuan → elles."),
+ F("Ma mère et moi, ___ parlons.","nous","X + moi","X et moi = <b>nous</b> (kami)."),
+ F("Toi et ton frère, ___ êtes en retard.","vous","X + toi","X et toi = <b>vous</b> (kalian)."),
+ F("Le chat dort. → ___ dort.","il","le = lk","Hewan & benda juga punya gender: le chat → il."),
+ F("La maison est grande. → ___ est grande.","elle","la = pr","la maison (pr) → elle."),
+ F("Les livres sont là. → ___ sont là.","ils","les livres = lk jamak","le livre (lk) → les livres → ils."),
+]},
+{t:"Kata ganti tonik (moi, toi…)",d:"Lengkapi dengan moi, toi, lui, elle, nous, vous, eux, elles.",q:[
+ F("Tu danses avec ___ ? (aku)","moi","sesudah avec","sesudah kata depan (avec) → bentuk tonik: <b>moi</b>."),
+ F("C'est pour ___ . (kamu)","toi","sesudah pour","pour <b>toi</b> = untukmu."),
+ F("___, je suis indonésienne. (aku — penekanan)","moi","penekanan","Penekanan: <b>Moi</b>, je…"),
+ F("Je pense à ___ . (dia laki-laki)","lui","lk → lui","il → tonik <b>lui</b>."),
+ F("On mange chez ___ . (mereka laki-laki)","eux","ils → eux","ils → tonik <b>eux</b>."),
+ F("Ce cadeau est pour ___ . (dia perempuan)","elle","elle → elle","elle → tonik <b>elle</b> (sama)."),
+ F("Il parle avec ___ . (kami)","nous","nous → nous","nous → tonik <b>nous</b> (sama)."),
+ F("— Qui parle ? — C'est ___ . (aku)","moi","sesudah c'est","c'est <b>moi</b> = ini aku."),
+]},
+{t:"Posesif: mon, ma, mes / ton, ta, tes",d:"Lengkapi. (pr = perempuan, lk = laki-laki)",q:[
+ F("___ frère (saudara laki-lakiku)","mon","frère = lk","frère lk → <b>mon</b>."),
+ F("___ mère (ibuku)","ma","mère = pr","mère pr → <b>ma</b>."),
+ F("___ parents (orang tuaku)","mes","jamak","jamak → <b>mes</b>."),
+ F("___ école (sekolahku — école = pr)","mon","pr + vokal","ma → <b>mon</b> di depan vokal: mon école."),
+ F("___ chambre (kamarku — pr)","ma","pr","chambre pr → <b>ma</b>."),
+ F("___ amie (teman perempuanku)","mon","pr + vokal","pr + vokal → <b>mon</b> amie."),
+ F("C'est ___ téléphone ? (milikmu — lk)","ton","tu + lk","tu + lk → <b>ton</b>."),
+ F("Tu aimes ___ robe ? (milikmu — pr)","ta","tu + pr","tu + pr → <b>ta</b>."),
+ F("Où sont ___ chaussures ? (milikmu — jamak)","tes","tu + jamak","tu + jamak → <b>tes</b>."),
+]},
+{t:"Posesif: son/sa, notre, votre, leur",d:"Lengkapi dengan posesif yang benar.",q:[
+ F("C'est ___ maison. (milik kami)","notre","kami + 1 benda","kami + 1 benda → <b>notre</b>."),
+ F("Ce sont ___ enfants. (milik kami)","nos","kami + jamak","kami + jamak → <b>nos</b>."),
+ F("C'est ___ voiture ? (milik kalian / Anda)","votre","kalian + 1 benda","→ <b>votre</b>."),
+ F("___ amis sont gentils. (milik kalian)","vos","kalian + jamak","→ <b>vos</b>."),
+ F("Ils aiment ___ chien. (milik mereka)","leur","mereka + 1 benda","mereka + 1 benda → <b>leur</b>."),
+ F("Elles lavent ___ vêtements. (milik mereka)","leurs","mereka + jamak","mereka + jamak → <b>leurs</b>."),
+ F("Paul cherche ___ clés. (milik Paul — jamak)","ses","dia + jamak","dia + jamak → <b>ses</b>."),
+ F("Marie mange ___ pomme. (milik Marie — pr)","sa","dia + pr","pomme pr → <b>sa</b>."),
+]},
+{t:"Jebakan son / sa 🪤",d:"Ingat: gender mengikuti BENDA, bukan pemilik.",q:[
+ M("Paul aime ___ mère.",["sa","son","ses","leur"],null,"mère = pr → <b>sa</b>, walaupun Paul laki-laki."),
+ M("Marie aime ___ père.",["son","sa","ses","leur"],null,"père = lk → <b>son</b>, walaupun Marie perempuan."),
+ M("Marie invite ___ amie.",["son","sa","ses","leur"],null,"amie pr tapi mulai dengan vokal → <b>son</b> amie."),
+ M("Paul et Marie aiment ___ fille.",["leur","leurs","son","sa"],null,"2 pemilik + 1 benda → <b>leur</b>."),
+ M("Paul et Marie aiment ___ enfants.",["leurs","leur","ses","son"],null,"2 pemilik + jamak → <b>leurs</b>."),
+ M("« Ibunya » (ibu dia) = ?",["sa mère","son mère","ses mère","leur mères"],null,"mère pr → <b>sa mère</b>."),
+]},
+{t:"Pronomina posesif: le mien…",d:"Lengkapi (tulis hanya kata yang hilang).",q:[
+ F("C'est ton livre ? — Oui, c'est le ___ . (punyaku)","mien","livre = lk","livre lk → le <b>mien</b>."),
+ F("C'est ta valise ? — Oui, c'est la ___ . (punyaku)","mienne","valise = pr","valise pr → la <b>mienne</b>."),
+ F("Ce sont tes clés ? — Oui, ce sont les ___ . (punyaku)","miennes","clés = pr jamak","clés = pr jamak → les <b>miennes</b>."),
+ F("Mon sac est bleu, et le ___ ? (punyamu)","tien","sac = lk","le <b>tien</b> = punyamu (lk)."),
+ F("Ma chambre est petite, la ___ est grande. (punya dia)","sienne","chambre = pr","la <b>sienne</b> = punya dia (pr)."),
+ F("Votre maison est belle. La ___ est petite. (punya kami)","nôtre","kami","la <b>nôtre</b> (dengan ô)."),
+ F("Ce ne sont pas nos chiens, ce sont les ___ . (punya mereka)","leurs","mereka + jamak","les <b>leurs</b>."),
+]},
+{t:"ce, cet, cette, ces",d:"Lengkapi dengan ce, cet, cette atau ces.",q:[
+ F("___ livre","ce","lk","livre lk → <b>ce</b>."),
+ F("___ maison","cette","pr","maison pr → <b>cette</b>."),
+ F("___ ami","cet","lk + vokal","lk + vokal → <b>cet</b>."),
+ F("___ enfants","ces","jamak","jamak → <b>ces</b>."),
+ F("___ homme","cet","h tidak dibaca","h tidak dibaca → seperti vokal: <b>cet</b> homme."),
+ F("___ fille","cette","pr","fille pr → <b>cette</b>."),
+ F("___ hôtel","cet","lk + h","hôtel lk + h → <b>cet</b>."),
+ F("___ chaussures","ces","jamak","jamak → <b>ces</b>."),
+ F("___ garçon","ce","lk","garçon lk → <b>ce</b>."),
+ F("___ école","cette","pr + vokal","école <b>pr</b> → cette (cet hanya untuk lk)."),
+]},
+{t:"Demonstratif: arti & -ci / -là",d:"Pilih jawaban yang benar.",q:[
+ M("« Buku ini » = ?",["ce livre","cette livre","ces livre","cet livre"],null,"livre lk → ce livre."),
+ M("« Rumah itu » (jauh) = ?",["cette maison-là","cette maison-ci","ce maison-là","ces maison-là"],null,"jauh = <b>-là</b> · maison pr → cette."),
+ M("« Anak-anak ini » = ?",["ces enfants","cet enfants","ce enfants","cettes enfants"],null,"jamak → <b>ces</b>."),
+ M("Je veux ___ robe-ci, pas ___ robe-là.",["cette … cette","ce … ce","cette … ce","ces … ces"],null,"robe pr → cette … cette."),
+ M("« Cet arbre » artinya…",["pohon ini / itu","pohon-pohon ini","pohonku","bukan pohon"],null,"cet = ini / itu (lk + vokal)."),
+ M("Mana yang benar?",["cet été","ce été","cette été","ces été"],null,"été (musim panas) = lk + vokal → <b>cet</b> été."),
+]},
+{t:"Negatif: ne … pas",d:"Ubah menjadi kalimat negatif. Tulis seluruh kalimat.",q:[
+ T("Je parle anglais.",["je ne parle pas anglais","je ne parle pas l'anglais"],"ne + kata kerja + pas","<b>ne</b> parle <b>pas</b>."),
+ T("Elle danse.",["elle ne danse pas"],"sandwich","elle <b>ne</b> danse <b>pas</b>."),
+ T("Nous sommes fatigués.",["nous ne sommes pas fatigués"],"sandwich","nous <b>ne</b> sommes <b>pas</b> fatigués."),
+ T("J'aime le poisson.",["je n'aime pas le poisson"],"ne → n' di depan vokal","je <b>n'</b>aime <b>pas</b> — j' kembali menjadi je!"),
+ T("Il écoute la musique.",["il n'écoute pas la musique"],"vokal → n'","il <b>n'</b>écoute <b>pas</b>."),
+ T("Vous partez demain.",["vous ne partez pas demain"],"sandwich","vous <b>ne</b> partez <b>pas</b> demain."),
+ T("Tu es française.",["tu n'es pas française"],"vokal → n'","tu <b>n'</b>es <b>pas</b> française."),
+ T("Ils vont à l'école.",["ils ne vont pas à l'école"],"sandwich","ils <b>ne</b> vont <b>pas</b> à l'école."),
+]},
+{t:"Negatif dengan « pas de »",d:"Lengkapi.",q:[
+ F("J'ai un chat. → Je n'ai pas ___ chat.","de","un → de","Sesudah negatif: un / une / des → <b>de</b>."),
+ F("Il mange une pomme. → Il ne mange pas ___ pomme.","de","une → de","une → <b>de</b>."),
+ F("Nous avons des enfants. → Nous n'avons pas ___ enfants.","d'","de + vokal","de → <b>d'</b> di depan vokal: pas d'enfants."),
+ F("Elle boit du café. → Elle ne boit pas ___ café.","de","du → de","du / de la → <b>de</b> juga."),
+ F("Tu veux de l'eau ? → Je ne veux pas ___ eau.","d'","de l' → d'","de l'eau → pas <b>d'</b>eau."),
+ F("C'est un chat. → Ce n'est pas ___ chat.","un","pengecualian: être","Dengan <b>être</b>, un/une <b>tidak berubah</b>: ce n'est pas un chat."),
+ T("Aku tidak punya saudara laki-laki.",["je n'ai pas de frère","je n'ai pas de frères"],"avoir + pas de","je n'ai pas <b>de</b> frère."),
+]},
+{t:"jamais, plus, rien, personne",d:"Pilih jawaban yang benar.",q:[
+ M("Aku tidak pernah minum kopi. → Je ne bois ___ de café.",["jamais","plus","rien","personne"],null,"tidak pernah = ne … <b>jamais</b>."),
+ M("Dia tidak tinggal di sini lagi. → Il ne vit ___ ici.",["plus","jamais","rien","pas de"],null,"tidak … lagi = ne … <b>plus</b>."),
+ M("Aku tidak melihat apa-apa. → Je ne vois ___ .",["rien","personne","jamais","plus"],null,"tidak … apa-apa = ne … <b>rien</b>."),
+ M("Aku tidak kenal siapa pun. → Je ne connais ___ .",["personne","rien","plus","jamais"],null,"tidak … siapa pun = ne … <b>personne</b>."),
+ M("« Je ne mange jamais de viande » artinya…",["Aku tidak pernah makan daging.","Aku tidak makan daging lagi.","Aku tidak makan apa-apa.","Aku makan daging."],null,"jamais = tidak pernah."),
+ M("« Elle ne dort plus » artinya…",["Dia tidak tidur lagi.","Dia tidak pernah tidur.","Dia tidak tidur di sini.","Dia tidur."],null,"plus = tidak … lagi."),
+ M("Mana yang benar?",["Je ne sais pas.","Je sais ne pas.","Je pas sais ne.","Ne je sais pas."],null,"Urutan: subjek + <b>ne</b> + kata kerja + <b>pas</b>."),
+]},
+{t:"Susun kalimat negatif 🧩",d:"Ketuk kata-kata dalam urutan yang benar.",q:[
+ O(["Je","ne","me","promène","pas"],"Je ne me promène pas","kata ganti refleksif di dalam sandwich","ne + <b>me promène</b> + pas: kata ganti refleksif tetap menempel pada kata kerja."),
+ O(["Il","ne","s'arrête","pas"],"Il ne s'arrête pas","ne … pas mengelilingi s'arrête","il <b>ne</b> s'arrête <b>pas</b>."),
+ O(["Nous","ne","sommes","pas","en","retard"],"Nous ne sommes pas en retard","ne + être + pas","nous <b>ne</b> sommes <b>pas</b> en retard."),
+ O(["Je","n'ai","pas","de","voiture"],"Je n'ai pas de voiture","pas de","je <b>n'</b>ai <b>pas de</b> voiture."),
+ O(["Elle","ne","boit","jamais","de","café"],"Elle ne boit jamais de café","jamais menggantikan pas","jamais di tempat pas: elle ne boit <b>jamais</b> de café."),
+ O(["Tu","ne","connais","personne"],"Tu ne connais personne","personne di akhir","tu ne connais <b>personne</b>."),
+]},
+{t:"Terjemahan ID → FR",d:"Terjemahkan ke bahasa Prancis.",q:[
+ T("Ini kamarku.",["c'est ma chambre","voici ma chambre","voilà ma chambre"],"kamar = la chambre (pr) · ini = c'est","c'est <b>ma</b> chambre (chambre pr)."),
+ T("Itu bukan tasku.",["ce n'est pas mon sac"],"tas = le sac (lk)","ce <b>n'</b>est <b>pas mon</b> sac."),
+ T("Ibunya (ibu Paul) baik.",["sa mère est gentille"],"baik = gentille (pr)","mère pr → <b>sa</b> mère, walaupun Paul laki-laki."),
+ T("Aku tidak suka kopi.",["je n'aime pas le café"],"aimer + le café","je <b>n'</b>aime <b>pas</b> le café (dengan aimer, le tetap)."),
+ T("Gadis ini orang Indonesia.",["cette fille est indonésienne","cette fille-ci est indonésienne"],"gadis = la fille","fille pr → <b>cette</b> fille."),
+ T("Ini teman-temanku.",["ce sont mes amis","ce sont mes amies","c'est mes amis","c'est mes amies","voici mes amis","voici mes amies","voilà mes amis","voilà mes amies"],"jamak → ce sont","ce sont <b>mes</b> amis."),
+ T("Mereka (laki-laki) tidak tinggal di sini.",["ils ne vivent pas ici","ils n'habitent pas ici"],"tinggal = vivre · di sini = ici","ils <b>ne</b> vivent <b>pas</b> ici."),
+ T("Hotel ini besar.",["cet hôtel est grand","cet hôtel-ci est grand"],"hotel = l'hôtel (lk)","hôtel lk + h → <b>cet</b> hôtel."),
+ T("Rumah kami kecil.",["notre maison est petite"],"rumah = la maison · kecil = petite","milik kami → <b>notre</b> maison."),
+]},
+{t:"Ulangan besar 🏆",d:"Campuran semua tata bahasa.",q:[
+ M("___ ami s'appelle Tom. (temanku)",["Mon","Ma","Mes","Me"],null,"ami lk → <b>mon</b>."),
+ F("Je ___ sais pas.","ne","negatif","ne … pas: je <b>ne</b> sais pas."),
+ F("___ enfants sont gentils. (anak-anak ini)","ces","jamak","jamak → <b>ces</b>."),
+ F("C'est pour ___ ? (kamu)","toi","tonik","pour → tonik: <b>toi</b>."),
+ M("Marie et Sophie ? ___ sont à la maison.",["Elles","Ils","Elle","Eux"],null,"semua perempuan → <b>elles</b>."),
+ F("Ce n'est pas mon sac, c'est le ___ . (punyamu)","tien","lk","sac lk → le <b>tien</b>."),
+ T("Aku tidak punya mobil.",["je n'ai pas de voiture"],"mobil = une voiture","je n'ai pas <b>de</b> voiture."),
+ F("Vous aimez ___ ville ? (milik kalian)","votre","kalian + 1","kalian + 1 benda → <b>votre</b>."),
+ M("Je ne vois ___ . (siapa pun)",["personne","rien","jamais","pas"],null,"siapa pun = <b>personne</b>."),
+ F("___ homme est mon père.","cet","h tidak dibaca","homme lk + h → <b>cet</b>."),
+ T("Dia (perempuan) tidak berhenti.",["elle ne s'arrête pas"],"s'arrêter","elle <b>ne</b> s'arrête <b>pas</b>."),
+ M("Paul aime ___ sœur.",["sa","son","ses","leur"],null,"sœur pr → <b>sa</b>."),
+]},
+];
+
+const TOPICS={konj:{name:"Konjugasi",fr:"La conjugaison au présent",emoji:"📘",lesson:lessonA,ex:KONJ},
+              gram:{name:"Tata bahasa",fr:"Pronoms · possessifs · démonstratifs · négation",emoji:"📗",lesson:lessonB,ex:GRAM}};
+
+/* ----------------------------- Answer checking ----------------------------- */
+function nrm(s){return String(s||"").toLowerCase().replace(/[’‘`´ʼ]/g,"'").replace(/œ/g,"oe").replace(/\s*'\s*/g,"'")
+  .replace(/[.,;:!?…«»"()]/g," ").replace(/\s*-\s*/g,"-").replace(/\s+/g," ").trim()}
+const bare=s=>nrm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+/* 2 = correct, 1 = correct except accents, 0 = wrong */
+function check(given,acc){const g=nrm(given);if(!g)return 0;if(acc.some(a=>nrm(a)==g))return 2;if(acc.some(a=>bare(a)==bare(g)))return 1;return 0}
+
+/* Flatten an exercise into scorable units */
+function units(ex){const u=[];ex.q.forEach((q,qi)=>{
+  if(q.k=="tb"){const v=V[q.v],L=labels(q.v);v[1].forEach((f,i)=>{const acc=[f].concat((v[4]&&v[4][i])||[]);
+    u.push({qi,ri:i,acc:acc.concat(acc.map(x=>L[i]+x),acc.map(x=>full(q.v,i).replace(v[1][i],x).replace(" / elle / on","").replace(" / elles",""))),show:full(q.v,i).replace(" / elle / on","").replace(" / elles",""),label:L[i]})})}
+  else u.push({qi,acc:q.a,show:q.a[0]})});return u}
+
+/* ----------------------------- State & views ----------------------------- */
+let RUN=null;
+const exKey=(tp,i)=>tp+"-"+(i+1);
+function rec(tp,i){return P[exKey(tp,i)]||(P[exKey(tp,i)]={tries:0,best:null,passed:false,redo:false,hist:[]})}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2200)}
+function confetti(){for(let i=0;i<26;i++){const c=document.createElement("div");c.className="confetti";c.textContent=["🎉","⭐","🇫🇷","💙","❤️","✨"][i%6];c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+
+function topbar(inEx){$("#top").innerHTML=`<div class="logo" onclick="${inEx?"leave()":"home()"}">Petit <span>à</span> petit</div><div class="sp"></div>
+ ${inEx?`<button onclick="leave()">✕ Keluar</button>`:`<button onclick="teacher()">👩‍🏫 Mama</button><a href="index.html"><button>🎤 4 Pelajaran</button></a>`}`;
+ $("#kb").style.display=inEx?"flex":"none"}
+
+function topicStats(tp){const ex=TOPICS[tp].ex;let n=0;ex.forEach((e,i)=>{if(rec(tp,i).passed)n++});return n}
+function home(){RUN=null;topbar(false);scrollTo(0,0);
+ $("#app").innerHTML=`<div class="card" style="background:linear-gradient(135deg,#fff,var(--rose))">
+  <h1>Revisi 📚✏️</h1><div>Ringkasan pelajaran dengan Mama + <b>30 latihan</b>.<br>
+  Jawaban hanya muncul <b>di akhir</b> setiap latihan. Jika kesalahan <b>lebih dari 20%</b>, kamu harus <b>mengulang</b> latihan itu <b>tanpa bantuan</b> 💡 sampai berhasil. Semangat! 💪</div></div>
+  ${Object.entries(TOPICS).map(([tp,T])=>{const n=topicStats(tp);return `<div class="card">
+   <h2>${T.emoji} ${T.name} <span class="mut">— ${T.fr}</span></h2>
+   <button class="pri" onclick="lessonView('${tp}')">📖 Baca ringkasan</button>
+   <div class="bar"><i style="width:${Math.round(100*n/T.ex.length)}%"></i></div><div class="mut">${n} / ${T.ex.length} latihan lulus</div>
+   <div class="grid" style="margin-top:10px">${T.ex.map((e,i)=>{const r=rec(tp,i);return `<button class="tile ${r.passed?"pass":r.redo?"redo":""}" onclick="startEx('${tp}',${i})">
+     <span class="n">Latihan ${i+1}</span><span class="ti">${esc(e.t)}</span>
+     <span class="st">${r.passed?`✅ ${r.best}%`:r.redo?`🔁 Ulangi tanpa bantuan`:"○ Belum"}</span></button>`}).join("")}</div></div>`}).join("")}
+  <div class="center mut noprint">Bisa dipakai tanpa internet setelah dibuka sekali.<br><button class="ghost sm" onclick="resetAll()">↺ Hapus kemajuan</button></div>`}
+
+function lessonView(tp){RUN=null;topbar(false);scrollTo(0,0);
+ $("#app").innerHTML=`<div class="row noprint" style="justify-content:space-between"><button class="ghost sm" onclick="home()">← Kembali</button><button class="sm" onclick="print()">🖨️ Cetak / PDF</button></div>
+ <div class="card">${TOPICS[tp].lesson()}</div>
+ <div class="row noprint"><button class="pri" onclick="startEx('${tp}',0)">✏️ Mulai latihan</button></div>`}
+
+function startEx(tp,i){const ex=TOPICS[tp].ex[i],r=rec(tp,i);
+ const order=ex.q.map((q,j)=>j);
+ RUN={tp,i,noHelp:r.redo,order:r.redo?shuffle(order):order,mc:{},ord:{},opt:{}};
+ ex.q.forEach((q,j)=>{if(q.k=="m")RUN.opt[j]=shuffle(q.o);if(q.k=="o")RUN.ord[j]={pool:shuffle(q.w.map((w,k)=>k)),pick:[]}});
+ renderEx()}
+
+function renderEx(){const {tp,i,noHelp}=RUN,ex=TOPICS[tp].ex[i];topbar(true);scrollTo(0,0);
+ let h=`<div class="mut">${TOPICS[tp].emoji} ${TOPICS[tp].name} · Latihan ${i+1} / ${TOPICS[tp].ex.length}</div><h1>${esc(ex.t)}</h1><div class="intro">${esc(ex.d)}</div>`;
+ if(noHelp)h+=`<div class="nohelp">💪 <b>Mode tanpa bantuan</b> — kesalahan terakhir lebih dari 20%. Tidak ada petunjuk 💡 dan tidak ada ringkasan. Kamu bisa!</div>`;
+ else h+=`<div class="row" style="justify-content:flex-start;margin:0"><button class="sm" onclick="peekLesson()">📖 Lihat ringkasan</button></div>`;
+ RUN.order.forEach((j,n)=>{const q=ex.q[j];h+=`<div class="q" id="q${j}"><div class="num">${n+1}.</div>`;
+  if(q.k=="f"){const parts=esc(q.s).split("___");h+=`<div class="s">${parts.map((p,k)=>k?`<input class="b" data-q="${j}" autocomplete="off" autocapitalize="off" spellcheck="false">`+p:p).join("")}</div>`}
+  else if(q.k=="t")h+=`<div class="s">${esc(q.s)}</div><input class="w" data-q="${j}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tulis dalam bahasa Prancis…">`;
+  else if(q.k=="m")h+=`<div class="s">${esc(q.s)}</div><div class="opts">${RUN.opt[j].map((o,k)=>`<button class="${RUN.mc[j]===o?"sel":""}" onclick="pick(${j},${k})">${esc(o)}</button>`).join("")}</div>`;
+  else if(q.k=="tb"){const L=labels(q.v);h+=`<div class="s"><b class="fr">${esc(q.v)}</b> <span class="mut">(${esc(V[q.v][0])})</span></div><div class="tabq">${L.map((l,r)=>`<label>${esc(l.trim())}</label><input class="w" style="margin:0" data-q="${j}" data-r="${r}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join("")}</div>`}
+  else if(q.k=="o")h+=`<div class="chips ans" id="oa${j}"></div><div class="chips" id="op${j}"></div>`;
+  if(!noHelp){const hint=q.k=="tb"?V[q.v][1].map((f,r)=>labels(q.v)[r].trim()+" "+f[0]+"…").join(" · "):q.h;
+   if(hint)h+=`<button class="ghost sm" onclick="this.nextElementSibling.hidden=!this.nextElementSibling.hidden">💡 Petunjuk</button><div class="hint" hidden>${esc(hint)}</div>`}
+  h+=`</div>`});
+ h+=`<div class="row"><button class="pri" style="font-size:19px;padding:14px 26px" onclick="finish()">✔️ Selesai & periksa</button></div>`;
+ $("#app").innerHTML=h;
+ ex.q.forEach((q,j)=>{if(q.k=="o")drawOrd(j)});
+ document.querySelectorAll("#app input").forEach(el=>el.addEventListener("focus",()=>LAST=el))}
+
+function pick(j,k){RUN.mc[j]=RUN.opt[j][k];document.querySelectorAll(`#q${j} .opts button`).forEach((b,n)=>b.classList.toggle("sel",n==k))}
+function drawOrd(j){const q=TOPICS[RUN.tp].ex[RUN.i].q[j],o=RUN.ord[j];
+ $("#oa"+j).innerHTML=o.pick.map((k,n)=>`<button onclick="ordUn(${j},${n})">${esc(q.w[k])}</button>`).join("")||`<span class="mut">Ketuk kata di bawah ↓</span>`;
+ $("#op"+j).innerHTML=o.pool.filter(k=>!o.pick.includes(k)).map(k=>`<button onclick="ordAdd(${j},${k})">${esc(q.w[k])}</button>`).join("")}
+function ordAdd(j,k){RUN.ord[j].pick.push(k);drawOrd(j)}
+function ordUn(j,n){RUN.ord[j].pick.splice(n,1);drawOrd(j)}
+
+function peekLesson(){const m=document.createElement("div");m.className="modal";m.onclick=e=>{if(e.target==m)m.remove()};
+ m.innerHTML=`<div class="card"><div class="row" style="justify-content:flex-end;margin:0"><button class="sm" onclick="this.closest('.modal').remove()">✕ Tutup</button></div>${TOPICS[RUN.tp].lesson()}</div>`;document.body.appendChild(m)}
+
+function given(j,r){const q=TOPICS[RUN.tp].ex[RUN.i].q[j];
+ if(q.k=="m")return RUN.mc[j]||"";
+ if(q.k=="o")return RUN.ord[j].pick.map(k=>q.w[k]).join(" ");
+ const sel=r==null?`#app input[data-q="${j}"]`:`#app input[data-q="${j}"][data-r="${r}"]`;
+ return [...document.querySelectorAll(sel)].map(e=>e.value.trim()).join(" ")}
+
+function finish(){const {tp,i}=RUN,ex=TOPICS[tp].ex[i],U=units(ex);
+ const res=U.map(u=>{const g=given(u.qi,u.ri);return {...u,g,sc:check(g,u.acc)}});
+ const empty=res.filter(r=>!nrm(r.g)).length;
+ if(empty&&!confirm(`${empty} jawaban masih kosong. Periksa sekarang? (jawaban kosong = salah)`))return;
+ const wrong=res.filter(r=>!r.sc).length,tot=res.length,pct=Math.round(100*(tot-wrong)/tot),err=wrong/tot,pass=err<=MAXERR;
+ const r=rec(tp,i);r.tries++;r.hist.push({d:new Date().toISOString().slice(0,16),pct,noHelp:RUN.noHelp});
+ if(r.best==null||pct>r.best)r.best=pct;
+ if(pass){r.passed=true;r.redo=false}else{r.redo=true}
+ save();showResult(res,pct,wrong,tot,pass)}
+
+function showResult(res,pct,wrong,tot,pass){const {tp,i}=RUN,ex=TOPICS[tp].ex[i];RUN.done=true;topbar(false);scrollTo(0,0);
+ const errPct=Math.round(100*wrong/tot);
+ let h=`<div class="card center" style="background:${pass?"#f0fdf4":"#fff1f2"}"><div class="mut">${esc(ex.t)}</div>
+  <div class="big" style="color:${pass?"var(--ok)":"var(--ko)"}">${pct}%</div>
+  <div>${tot-wrong} / ${tot} benar · kesalahan <b>${errPct}%</b></div>
+  <h2 style="margin-top:10px">${pass?(wrong?"Lulus! 🎉 Baca koreksi di bawah.":"Sempurna! 🌟"):"Kesalahan lebih dari 20% 😕"}</h2>
+  ${pass?"":`<div>Baca penjelasan di bawah dengan teliti, lalu <b>ulangi latihan ini tanpa bantuan</b>.</div>`}
+  <div class="row">${pass?(i+1<TOPICS[tp].ex.length?`<button class="pri" onclick="startEx('${tp}',${i+1})">Latihan berikutnya →</button>`:`<button class="pri" onclick="home()">🏁 Selesai!</button>`):`<button class="red" onclick="startEx('${tp}',${i})">🔁 Ulangi tanpa bantuan</button>`}
+  <button onclick="home()">🏠 Menu</button></div></div><h2>Koreksi</h2>`;
+ const byQ={};res.forEach(r=>(byQ[r.qi]=byQ[r.qi]||[]).push(r));
+ RUN.order.forEach((j,n)=>{const q=ex.q[j],rs=byQ[j],ok=rs.every(r=>r.sc),acc=rs.some(r=>r.sc==1);
+  h+=`<div class="res ${ok?"":"ko"}"><div><b>${n+1}. ${ok?"✅":"❌"}</b> ${q.k=="tb"?`<b class="fr">${esc(q.v)}</b>`:esc(q.s)}</div>`;
+  if(q.k=="tb")h+=rs.map(r=>`<div class="you">${r.sc?"✅":"❌"} ${esc(r.label.trim())} ${r.sc==2?`<span class="good">${esc(r.g)}</span>`:r.sc==1?`${esc(r.g)} → <span class="good">${esc(r.show.split(" ").pop())}</span> (aksen!)`:`<s>${esc(r.g)||"—"}</s> → <span class="good">${esc(r.show)}</span>`}</div>`).join("");
+  else{const r=rs[0];h+=r.sc==2?`<div class="you">Jawabanmu: <span class="good">${esc(r.g)}</span></div>`:r.sc==1?`<div class="you">Jawabanmu: ${esc(r.g)} → perhatikan aksen: <span class="good">${esc(r.show)}</span></div>`:`<div class="you">Jawabanmu: <s>${esc(r.g)||"(kosong)"}</s></div><div>Jawaban benar: <span class="good">${esc(r.show)}</span></div>`}
+  if(!ok&&q.e)h+=`<div class="exp">💡 ${q.e}</div>`;
+  h+=`</div>`});
+ $("#app").innerHTML=h;if(pass)confetti()}
+
+function leave(){if(RUN&&!RUN.done&&!confirm("Keluar dari latihan? Jawabanmu tidak disimpan."))return;home()}
+
+function teacher(){const m=document.createElement("div");m.className="modal";m.onclick=e=>{if(e.target==m)m.remove()};
+ m.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;margin:0"><h2>👩‍🏫 Kemajuan</h2><button class="sm" onclick="this.closest('.modal').remove()">✕</button></div>
+ ${Object.entries(TOPICS).map(([tp,T])=>`<h3>${T.emoji} ${T.name}</h3><table class="t"><tr><th>#</th><th>Latihan</th><th>Coba</th><th>Terbaik</th><th>Riwayat</th></tr>
+  ${T.ex.map((e,i)=>{const r=rec(tp,i);return `<tr><td>${i+1}</td><td>${esc(e.t)}</td><td>${r.tries}</td><td>${r.passed?"✅ ":r.redo?"🔁 ":""}${r.best==null?"—":r.best+"%"}</td><td class="mut">${r.hist.slice(-5).map(x=>x.pct+"%"+(x.noHelp?"*":"")).join(" · ")}</td></tr>`}).join("")}</table>`).join("")}
+ <div class="mut">* = mode tanpa bantuan. Lulus = kesalahan ≤ 20%.</div></div>`;document.body.appendChild(m)}
+
+function resetAll(){if(confirm("Hapus semua hasil latihan?")){P={};save();home()}}
+
+/* Accent keyboard */
+let LAST=null;
+$("#kb").innerHTML=["é","è","ê","à","â","ç","î","ï","ô","û","ù","œ","'"].map(c=>`<button onmousedown="event.preventDefault()" onclick="ins('${c=="'"?"\\'":c}')">${c}</button>`).join("");
+function ins(c){const el=LAST;if(!el)return toast("Ketuk kotak jawaban dulu");const s=el.selectionStart??el.value.length,e=el.selectionEnd??s;el.value=el.value.slice(0,s)+c+el.value.slice(e);el.focus();el.setSelectionRange(s+1,s+1)}
+
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+home();
+</script>
+</body>
+</html>
