@@ -168,7 +168,7 @@ const G1=["aimer","arriver","assister","changer","commencer","danser","demander"
 const G3=["attendre","répondre","prendre","mettre","boire","écrire","vivre","dormir","partir","ouvrir","voir","savoir","vouloir","recevoir","connaître","plaire","tenir"];
 
 function lessonA(){return `<div class="lesson">
-<h1>📘 Pelajaran A — Konjugasi (le présent)</h1>
+<h1>📘 Bab 1 — Konjugasi (le présent)</h1>
 <div class="mut">Ringkasan pelajaran dengan Mama · bisa dibaca tanpa internet</div>
 
 <h3>1. Apa itu konjugasi?</h3>
@@ -242,11 +242,11 @@ ${Object.keys(V).sort((a,b)=>a.replace(/^(s'|se )/,"").localeCompare(b.replace(/
 </div>`}
 
 function lessonB(){return `<div class="lesson">
-<h1>📗 Pelajaran B — Tata bahasa dasar</h1>
+<h1>📗 Bab 2 — Tata bahasa dasar</h1>
 <div class="mut">Kata ganti orang · posesif · demonstratif · kalimat negatif</div>
 
 <h3>1. Kata ganti orang (pronoms personnels)</h3>
-<p><b>a) Subjek</b> — siapa yang melakukan: <span class="fr">je, tu, il, elle, on, nous, vous, ils, elles</span> (lihat Pelajaran A, bagian 2).</p>
+<p><b>a) Subjek</b> — siapa yang melakukan: <span class="fr">je, tu, il, elle, on, nous, vous, ils, elles</span> (lihat Bab 1, bagian 2).</p>
 <div class="trap">⚠️ Dalam bahasa Prancis <b>semua benda punya gender</b>. <span class="fr">le livre</span> (buku, lk) → <span class="fr">il</span>; <span class="fr">la maison</span> (rumah, pr) → <span class="fr">elle</span>. Grup campuran → <span class="fr">ils</span>.</div>
 <p><b>b) Tonik</b> (bentuk kuat):</p>
 <table class="t"><tr><th>subjek</th><th>tonik</th><th>subjek</th><th>tonik</th></tr><tr><td>je</td><td class="fr">moi</td><td>nous</td><td class="fr">nous</td></tr><tr><td>tu</td><td class="fr">toi</td><td>vous</td><td class="fr">vous</td></tr><tr><td>il</td><td class="fr">lui</td><td>ils</td><td class="fr">eux</td></tr><tr><td>elle</td><td class="fr">elle</td><td>elles</td><td class="fr">elles</td></tr></table>
@@ -618,8 +618,625 @@ const GRAM=[
 ]},
 ];
 
-const TOPICS={konj:{name:"Konjugasi",fr:"La conjugaison au présent",emoji:"📘",lesson:lessonA,ex:KONJ},
-              gram:{name:"Tata bahasa",fr:"Pronoms · possessifs · démonstratifs · négation",emoji:"📗",lesson:lessonB,ex:GRAM}};
+/* ============================ BAB 3 — Bertanya ============================ */
+function lessonC(){return `<div class="lesson">
+<h1>📙 Bab 3 — Cara bertanya (poser une question)</h1>
+<div class="mut">Tiga cara bertanya · kata tanya · quel · oui / non / si</div>
+
+<h3>1. Tiga cara membuat pertanyaan ya / tidak</h3>
+<table class="t"><tr><th>Cara</th><th>Contoh</th><th>Kapan dipakai</th></tr>
+<tr><td><b>1. Intonasi</b> ↗</td><td class="fr">Tu parles français ?</td><td>lisan, santai (paling sering!)</td></tr>
+<tr><td><b>2. Est-ce que</b></td><td class="fr">Est-ce que tu parles français ?</td><td>netral, paling mudah — selalu benar</td></tr>
+<tr><td><b>3. Inversi</b></td><td class="fr">Parles-tu français ?</td><td>sopan / tulisan</td></tr></table>
+<div class="intro">💡 <span class="fr">Est-ce que</span> = <b>apakah</b>. Cukup taruh di depan kalimat biasa: <span class="fr">Tu as faim. → <b>Est-ce que</b> tu as faim ?</span><br>
+Di depan vokal: <b>est-ce qu'</b>: <span class="fr">Est-ce qu'il</span>, <span class="fr">est-ce qu'elle</span>, <span class="fr">est-ce qu'ils</span>.</div>
+<div class="rule"><b>Inversi</b> = kata kerja + tanda hubung (-) + kata ganti: <span class="fr">Vous aimez → Aimez-vous ?</span><br>
+Jika kata kerja berakhir dengan vokal dan kata ganti mulai dengan vokal (il, elle, on), tambahkan <b>-t-</b> supaya enak diucapkan:<br>
+<span class="fr">Il a → A<b>-t-</b>il ?</span> · <span class="fr">Elle parle → Parle<b>-t-</b>elle ?</span> · <span class="fr">On va → Va<b>-t-</b>on ?</span><br>
+Tidak perlu -t- jika kata kerja sudah berakhir dengan t atau d: <span class="fr">Est-il ? Prend-elle ?</span></div>
+
+<h3>2. Kata tanya</h3>
+<table class="t"><tr><th>Français</th><th>Indonesia</th><th>Contoh</th></tr>
+<tr><td class="fr">qui</td><td>siapa</td><td class="fr">Qui est-ce ? — C'est ma mère.</td></tr>
+<tr><td class="fr">que / qu' · quoi</td><td>apa</td><td class="fr">Qu'est-ce que tu fais ? · Tu fais quoi ?</td></tr>
+<tr><td class="fr">où</td><td>di mana / ke mana</td><td class="fr">Où habites-tu ?</td></tr>
+<tr><td class="fr">d'où</td><td>dari mana</td><td class="fr">D'où viens-tu ? — D'Indonésie.</td></tr>
+<tr><td class="fr">quand</td><td>kapan</td><td class="fr">Quand pars-tu ? — Demain.</td></tr>
+<tr><td class="fr">comment</td><td>bagaimana</td><td class="fr">Comment ça va ? · Comment tu t'appelles ?</td></tr>
+<tr><td class="fr">pourquoi</td><td>mengapa</td><td class="fr">Pourquoi ? — <b>Parce que</b> (karena) …</td></tr>
+<tr><td class="fr">combien (de)</td><td>berapa</td><td class="fr">Combien ça coûte ? · Combien de frères as-tu ?</td></tr>
+<tr><td class="fr">quel / quelle / quels / quelles</td><td>apa / yang mana (+ benda)</td><td class="fr">Quel âge as-tu ? · Quelle heure est-il ?</td></tr>
+<tr><td class="fr">à quelle heure</td><td>jam berapa</td><td class="fr">À quelle heure tu pars ?</td></tr></table>
+
+<h3>3. Di mana letak kata tanya?</h3>
+<p>Kata tanya bisa dipakai dengan tiga cara yang sama:</p>
+<ul><li>santai: <span class="fr">Tu vas <b>où</b> ?</span> / <span class="fr"><b>Où</b> tu vas ?</span></li>
+<li>dengan est-ce que: <span class="fr"><b>Où</b> est-ce que tu vas ?</span></li>
+<li>inversi: <span class="fr"><b>Où</b> vas-tu ?</span></li></ul>
+<div class="trap">⚠️ <b>Apa</b>: <span class="fr">que</span> di awal (<span class="fr">Que fais-tu ? · Qu'est-ce que tu fais ?</span>), <span class="fr">quoi</span> di akhir atau sesudah kata depan (<span class="fr">Tu fais quoi ? · De quoi tu parles ?</span>).<br>
+<b>Siapa</b> selalu <span class="fr">qui</span>: <span class="fr">Avec qui tu parles ?</span></div>
+
+<h3>4. Quel mengikuti benda</h3>
+<table class="t"><tr><th>lk</th><th>pr</th><th>lk jamak</th><th>pr jamak</th></tr>
+<tr><td class="fr">quel âge</td><td class="fr">quelle heure</td><td class="fr">quels livres</td><td class="fr">quelles chaussures</td></tr></table>
+<p>Semua dibaca sama [kèl]. <span class="fr">Quel est ton nom ?</span> (nom = lk) · <span class="fr">Quelle est ta couleur préférée ?</span> (couleur = pr)</p>
+
+<h3>5. Menjawab: oui, non, si</h3>
+<div class="rule"><span class="fr">Tu aimes le thé ? — <b>Oui</b> / <b>Non</b>.</span><br>
+Untuk pertanyaan <b>negatif</b>, "ya" = <b>si</b>: <span class="fr">Tu n'aimes pas le thé ? — <b>Si</b>, j'aime le thé !</span> · <span class="fr">— <b>Non</b>, je n'aime pas le thé.</span></div>
+
+<h3>6. Pertanyaan yang sangat berguna 🧳</h3>
+<table class="t">
+<tr><td class="fr">Comment tu t'appelles ?</td><td>Siapa namamu?</td></tr>
+<tr><td class="fr">Tu as quel âge ? / Quel âge as-tu ?</td><td>Umurmu berapa?</td></tr>
+<tr><td class="fr">Où sont les toilettes ?</td><td>Di mana toiletnya?</td></tr>
+<tr><td class="fr">Combien ça coûte ? / C'est combien ?</td><td>Berapa harganya?</td></tr>
+<tr><td class="fr">Qu'est-ce que c'est ?</td><td>Apa ini / itu?</td></tr>
+<tr><td class="fr">Qu'est-ce que ça veut dire ?</td><td>Apa artinya?</td></tr>
+<tr><td class="fr">Comment dit-on « … » en français ?</td><td>Bagaimana mengatakan "…" dalam bahasa Prancis?</td></tr>
+<tr><td class="fr">Pouvez-vous répéter, s'il vous plaît ?</td><td>Bisakah Anda mengulanginya?</td></tr>
+<tr><td class="fr">Vous pouvez parler lentement ?</td><td>Bisa bicara pelan-pelan?</td></tr></table>
+</div>`}
+
+const TANYA=[
+{t:"Arti kata tanya (FR → ID)",d:"Pilih arti yang benar.",q:[
+ M("qui = ?",["siapa","apa","di mana","kapan"],null,"qui = siapa."),
+ M("quoi = ?",["apa","siapa","mengapa","berapa"],null,"quoi / que = apa."),
+ M("où = ?",["di mana / ke mana","kapan","bagaimana","dari mana"],null,"où = di mana. d'où = dari mana."),
+ M("quand = ?",["kapan","di mana","berapa","siapa"],null,"quand = kapan."),
+ M("comment = ?",["bagaimana","mengapa","apa","kapan"],null,"comment = bagaimana."),
+ M("pourquoi = ?",["mengapa","bagaimana","karena","di mana"],null,"pourquoi = mengapa · parce que = karena."),
+ M("combien = ?",["berapa","kapan","yang mana","siapa"],null,"combien = berapa."),
+ M("d'où = ?",["dari mana","ke mana","di mana","kapan"],null,"d'où = dari mana: D'où viens-tu ?"),
+ M("quelle = ?",["apa / yang mana (+ benda pr)","siapa","berapa","kapan"],null,"quel / quelle + benda: Quelle heure ?"),
+]},
+{t:"Kata tanya (ID → FR)",d:"Tulis kata tanya dalam bahasa Prancis.",q:[
+ F("siapa → ___","qui","q…","siapa = qui."),
+ F("kapan → ___","quand","q…","kapan = quand."),
+ F("di mana → ___","où","o…","di mana = où (dengan aksen ù! ou tanpa aksen = atau)."),
+ F("mengapa → ___","pourquoi","p…","mengapa = pourquoi."),
+ F("karena → ___",["parce que","parce qu'"],"p… q…","karena = parce que."),
+ F("berapa → ___","combien","c…","berapa = combien."),
+ F("bagaimana → ___","comment","c…","bagaimana = comment."),
+ F("apa (di akhir kalimat) → Tu fais ___ ?","quoi","q…","di akhir kalimat: quoi."),
+]},
+{t:"Pilih kata tanya yang cocok",d:"Lihat jawabannya, lalu pilih kata tanya.",q:[
+ M("— ___ habites-tu ? — À Lyon.",["Où","Quand","Qui","Comment"],null,"Jawaban = tempat → <b>où</b>."),
+ M("— ___ arrives-tu ? — Demain.",["Quand","Où","Combien","Qui"],null,"Jawaban = waktu → <b>quand</b>."),
+ M("— ___ est-ce ? — C'est ma mère.",["Qui","Que","Où","Quand"],null,"Jawaban = orang → <b>qui</b>."),
+ M("— ___ vas-tu ? — Bien, merci !",["Comment","Où","Pourquoi","Qui"],null,"Comment vas-tu ? = Apa kabar? (aller = keadaan)."),
+ M("— ___ tu pleures ? — Parce que je suis triste.",["Pourquoi","Comment","Quand","Où"],null,"Jawaban parce que → <b>pourquoi</b>."),
+ M("— ___ coûte ce livre ? — Dix euros.",["Combien","Comment","Quel","Quand"],null,"Harga → <b>combien</b>."),
+ M("— Tu fais ___ ? — Je lis.",["quoi","que","qui","où"],null,"Apa, di akhir kalimat → <b>quoi</b>."),
+ M("— ___ âge as-tu ? — J'ai 17 ans.",["Quel","Quelle","Combien","Comment"],null,"âge = lk → <b>quel</b> âge."),
+]},
+{t:"Est-ce que",d:"Lengkapi dengan est-ce que atau est-ce qu'.",q:[
+ F("___ tu aimes le chocolat ?","est-ce que","sebelum konsonan","Est-ce que + tu."),
+ F("___ il parle anglais ?","est-ce qu'","sebelum vokal","Di depan vokal: <b>est-ce qu'</b>il."),
+ F("___ elle est là ?","est-ce qu'","sebelum vokal","<b>est-ce qu'</b>elle."),
+ F("___ vous avez faim ?","est-ce que","sebelum konsonan","Est-ce que + vous."),
+ F("Où ___ tu habites ?","est-ce que","kata tanya + est-ce que","Où <b>est-ce que</b> tu habites ?"),
+ F("Quand ___ ils arrivent ?","est-ce qu'","sebelum vokal","Quand <b>est-ce qu'</b>ils arrivent ?"),
+ F("Qu'___ tu fais ?","est-ce que","Qu'est-ce que = apa","<b>Qu'est-ce que</b> tu fais ? = Apa yang kamu lakukan?"),
+]},
+{t:"Ubah dengan « est-ce que »",d:"Ubah menjadi pertanyaan dengan est-ce que. Tulis seluruh kalimat.",q:[
+ T("Tu parles français.",["est-ce que tu parles français"],"Est-ce que + kalimat","<b>Est-ce que</b> tu parles français ?"),
+ T("Il a faim.",["est-ce qu'il a faim"],"vokal → qu'","<b>Est-ce qu'</b>il a faim ?"),
+ T("Vous êtes fatigués.",["est-ce que vous êtes fatigués"],"Est-ce que + kalimat","<b>Est-ce que</b> vous êtes fatigués ?"),
+ T("Elle aime la musique.",["est-ce qu'elle aime la musique"],"vokal → qu'","<b>Est-ce qu'</b>elle aime la musique ?"),
+ T("Ils partent demain.",["est-ce qu'ils partent demain"],"vokal → qu'","<b>Est-ce qu'</b>ils partent demain ?"),
+ T("Tu veux du thé.",["est-ce que tu veux du thé"],"Est-ce que + kalimat","<b>Est-ce que</b> tu veux du thé ?"),
+]},
+{t:"Inversi",d:"Tulis pertanyaan dengan inversi (kata kerja-kata ganti).",q:[
+ T("Tu parles français ?",["parles-tu français"],"kata kerja-tu","<b>Parles-tu</b> français ?"),
+ T("Vous aimez le café ?",["aimez-vous le café"],"kata kerja-vous","<b>Aimez-vous</b> le café ?"),
+ T("Il a un chat ?",["a-t-il un chat"],"a + il → -t-","<b>A-t-il</b> un chat ? (-t- di antara dua vokal)"),
+ T("Elle parle anglais ?",["parle-t-elle anglais"],"parle + elle → -t-","<b>Parle-t-elle</b> anglais ?"),
+ T("Nous partons ?",["partons-nous"],"kata kerja-nous","<b>Partons-nous</b> ?"),
+ T("Tu es prête ?",["es-tu prête"],"kata kerja-tu","<b>Es-tu</b> prête ?"),
+ T("Il va bien ?",["va-t-il bien"],"va + il → -t-","<b>Va-t-il</b> bien ?"),
+]},
+{t:"Huruf -t- 🔤",d:"Pilih kalimat yang benar.",q:[
+ M("Mana yang benar?",["A-t-il un frère ?","A-il un frère ?","At-il un frère ?","A-t'il un frère ?"],null,"a + il → <b>a-t-il</b> (dengan dua tanda hubung, tanpa apostrof)."),
+ M("Mana yang benar?",["Mange-t-elle ?","Mange-elle ?","Mange-t'elle ?","Manget-elle ?"],null,"mange (vokal) + elle → <b>mange-t-elle</b>."),
+ M("Mana yang benar?",["Prend-il le bus ?","Prend-t-il le bus ?","Prendt-il le bus ?","Prend-t'il le bus ?"],null,"prend berakhir dengan d (dibaca [t]) → <b>tidak perlu -t-</b>."),
+ M("Mana yang benar?",["Va-t-on au cinéma ?","Va-on au cinéma ?","Vat-on au cinéma ?","Va-t'on au cinéma ?"],null,"va + on → <b>va-t-on</b>."),
+ M("Mana yang benar?",["Est-il là ?","Est-t-il là ?","Es-t-il là ?","Est-t'il là ?"],null,"est sudah berakhir dengan t → <b>est-il</b>."),
+ M("Mana yang benar?",["Où habite-t-elle ?","Où habite-elle ?","Où habitet-elle ?","Où habites-elle ?"],null,"habite + elle → <b>habite-t-elle</b>."),
+]},
+{t:"quel, quelle, quels, quelles",d:"Lengkapi.",q:[
+ F("___ âge as-tu ?","quel","âge = lk","âge lk → <b>quel</b>."),
+ F("___ heure est-il ?","quelle","heure = pr","heure pr → <b>quelle</b>."),
+ F("___ livres aimes-tu ?","quels","lk jamak","livres lk jamak → <b>quels</b>."),
+ F("___ chaussures veux-tu ?","quelles","pr jamak","chaussures pr jamak → <b>quelles</b>."),
+ F("___ est ton nom ?","quel","nom = lk","nom lk → <b>quel</b>."),
+ F("Tu habites dans ___ ville ?","quelle","ville = pr","ville pr → <b>quelle</b>."),
+ F("___ sports fais-tu ?","quels","lk jamak","sports lk jamak → <b>quels</b>."),
+ F("À ___ heure tu pars ?","quelle","heure = pr","à <b>quelle</b> heure = jam berapa."),
+]},
+{t:"qui, que, quoi",d:"Pilih jawaban yang benar.",q:[
+ M("___ est-ce ? — C'est Paul.",["Qui","Que","Quoi","Quel"],null,"orang → <b>qui</b>."),
+ M("___ fais-tu ?",["Que","Qui","Quoi","Quel"],null,"apa, di awal + inversi → <b>que</b>."),
+ M("Tu fais ___ ?",["quoi","que","qui","quel"],null,"apa, di akhir → <b>quoi</b>."),
+ M("« Qu'est-ce que c'est ? » artinya…",["Apa ini / itu?","Siapa ini?","Di mana ini?","Kapan itu?"],null,"Qu'est-ce que c'est ? = Apa ini?"),
+ M("Avec ___ tu parles ?",["qui","que","quoi","quel"],null,"orang, sesudah kata depan → <b>qui</b>."),
+ M("De ___ tu parles ? (tentang apa)",["quoi","que","qui","quel"],null,"benda, sesudah kata depan → <b>quoi</b>."),
+]},
+{t:"pourquoi, parce que, combien",d:"Lengkapi.",q:[
+ F("— ___ tu apprends le français ? — Parce que je vais vivre en France.","pourquoi","jawaban: parce que","Jawaban <i>parce que</i> → pertanyaan <b>pourquoi</b>."),
+ F("— Pourquoi tu dors ? — ___ je suis fatiguée.","parce que","karena","karena = <b>parce que</b>."),
+ F("— Pourquoi elle part ? — ___ elle est malade.","parce qu'","karena + vokal","Di depan vokal: <b>parce qu'</b>elle."),
+ F("— ___ de frères as-tu ? — Deux.","combien","berapa","berapa (jumlah) → <b>combien de</b>."),
+ F("— ___ ça coûte ? — Cinq euros.","combien","harga","harga → <b>combien</b>."),
+ M("« Parce que » artinya…",["karena","mengapa","tetapi","jadi"],null,"parce que = karena · pourquoi = mengapa."),
+]},
+{t:"Susun pertanyaan 🧩",d:"Ketuk kata-kata dalam urutan yang benar.",q:[
+ O(["Où","est-ce","que","tu","habites"],"Où est-ce que tu habites","kata tanya + est-ce que","Kata tanya + <b>est-ce que</b> + subjek + kata kerja."),
+ O(["Comment","tu","t'appelles"],["Comment tu t'appelles","Tu t'appelles comment"],"Siapa namamu?","Comment tu t'appelles ? = Siapa namamu?"),
+ O(["Quel","âge","as-tu"],"Quel âge as-tu","inversi","Quel âge <b>as-tu</b> ?"),
+ O(["Qu'est-ce","que","tu","veux"],"Qu'est-ce que tu veux","apa = qu'est-ce que","<b>Qu'est-ce que</b> tu veux ? = Kamu mau apa?"),
+ O(["À","quelle","heure","pars-tu"],"À quelle heure pars-tu","jam berapa","<b>À quelle heure</b> pars-tu ?"),
+ O(["Pourquoi","est-ce","qu'il","dort"],"Pourquoi est-ce qu'il dort","est-ce qu' + il","Pourquoi <b>est-ce qu'il</b> dort ?"),
+]},
+{t:"Oui, non atau si?",d:"Pilih jawaban yang benar.",q:[
+ M("— Tu n'aimes pas le chocolat ? — ___, j'adore le chocolat !",["Si","Oui","Non","Moi"],null,"Pertanyaan <b>negatif</b> + jawaban ya → <b>si</b>."),
+ M("— Tu aimes le chocolat ? — ___, j'adore !",["Oui","Si","Non","Quoi"],null,"Pertanyaan positif + ya → <b>oui</b>."),
+ M("— Tu n'as pas faim ? — ___, je n'ai pas faim.",["Non","Si","Oui","Pas"],null,"Setuju dengan negatif → <b>non</b>."),
+ M("— Tu ne viens pas ? — ___, je viens !",["Si","Oui","Non","Pourquoi"],null,"Pertanyaan negatif + ya → <b>si</b>."),
+ M("« Est-ce que » artinya…",["apakah","mengapa","apa ini","kapan"],null,"est-ce que = apakah."),
+ M("Jawaban untuk « Comment ça va ? »",["Ça va bien, merci.","Je m'appelle Léa.","J'ai 17 ans.","À Paris."],null,"Comment ça va ? = Apa kabar? → Ça va bien, merci."),
+]},
+{t:"Terjemahan ID → FR",d:"Terjemahkan (boleh pakai cara bertanya mana saja).",q:[
+ T("Siapa itu?",["qui est-ce","c'est qui","qui c'est","qui est-ce que c'est"],"qui + est-ce","Qui est-ce ? / C'est qui ?"),
+ T("Kamu tinggal di mana?",["où habites-tu","où est-ce que tu habites","tu habites où","où tu habites","où vis-tu","où est-ce que tu vis","tu vis où","où tu vis"],"où + habiter / vivre","Où habites-tu ? / Tu habites où ?"),
+ T("Jam berapa sekarang?",["quelle heure est-il","il est quelle heure","quelle heure il est"],"heure = pr","Quelle heure est-il ?"),
+ T("Berapa harganya?",["combien ça coûte","ça coûte combien","c'est combien","combien est-ce que ça coûte","combien ça fait","ça fait combien","combien c'est"],"combien","Combien ça coûte ? / C'est combien ?"),
+ T("Kamu mau apa?",["qu'est-ce que tu veux","tu veux quoi","que veux-tu"],"vouloir","Qu'est-ce que tu veux ? / Tu veux quoi ?"),
+ T("Mengapa kamu sedih?",["pourquoi tu es triste","pourquoi es-tu triste","pourquoi est-ce que tu es triste"],"sedih = triste","Pourquoi tu es triste ?"),
+ T("Siapa namamu?",["comment tu t'appelles","comment t'appelles-tu","comment est-ce que tu t'appelles","quel est ton nom","tu t'appelles comment"],"comment + s'appeler","Bahasa Prancis bertanya <b>bagaimana</b>: Comment tu t'appelles ?"),
+ T("Kapan kamu berangkat?",["quand pars-tu","quand est-ce que tu pars","tu pars quand","quand tu pars"],"quand + partir","Quand pars-tu ? / Tu pars quand ?"),
+]},
+{t:"Terjemahan FR → ID",d:"Pilih terjemahan yang benar.",q:[
+ M("Où sont les toilettes ?",["Di mana toiletnya?","Kapan toiletnya buka?","Toiletnya bersih?","Berapa toiletnya?"],null,"où = di mana."),
+ M("Pouvez-vous répéter, s'il vous plaît ?",["Bisakah Anda mengulanginya?","Bisakah Anda bicara pelan-pelan?","Anda mau apa?","Anda dari mana?"],null,"répéter = mengulangi."),
+ M("Qu'est-ce que ça veut dire ?",["Apa artinya itu?","Apa yang kamu mau?","Apakah itu enak?","Siapa yang bilang?"],null,"vouloir dire = berarti."),
+ M("Comment dit-on « terima kasih » en français ?",["Bagaimana mengatakan \"terima kasih\" dalam bahasa Prancis?","Mengapa orang bilang \"terima kasih\"?","Siapa yang bilang \"terima kasih\"?","Kapan orang bilang \"terima kasih\"?"],null,"comment dit-on = bagaimana mengatakan."),
+ M("D'où viens-tu ?",["Kamu dari mana?","Kamu mau ke mana?","Kapan kamu datang?","Bagaimana kabarmu?"],null,"d'où = dari mana."),
+ M("Tu as quel âge ?",["Umurmu berapa?","Jam berapa?","Kamu punya apa?","Kamu siapa?"],null,"Umur memakai avoir: tu as quel âge ?"),
+]},
+{t:"Ulangan besar 🏆",d:"Campuran semua cara bertanya.",q:[
+ F("— ___ vas-tu ? — À la gare.","où","tempat","tempat → <b>où</b>."),
+ M("Mana yang benar?",["Que fais-tu ?","Quoi fais-tu ?","Que tu fais quoi ?","Qui fais-tu ?"],null,"Di awal + inversi → <b>que</b>: Que fais-tu ?"),
+ F("___ heure est-il ?","quelle","heure = pr","heure pr → <b>quelle</b>."),
+ T("Elle a faim. (→ est-ce que)",["est-ce qu'elle a faim"],"vokal → qu'","<b>Est-ce qu'</b>elle a faim ?"),
+ F("— ___ tu apprends ? — Le français.","qu'est-ce que","apa, di awal","apa di awal = <b>qu'est-ce que</b>."),
+ M("— Tu ne parles pas anglais ? — ___, un peu !",["Si","Oui","Non","Quoi"],null,"Pertanyaan negatif + ya → <b>si</b>."),
+ F("___ de sœurs as-tu ?","combien","berapa","<b>Combien</b> de sœurs ?"),
+ T("Kamu suka musik?",["tu aimes la musique","est-ce que tu aimes la musique","aimes-tu la musique"],"aimer la musique","Tu aimes la musique ? / Est-ce que tu aimes la musique ?"),
+ F("Parle-___-il français ?","t","di antara dua vokal","parle + il → parle<b>-t-</b>il."),
+ M("« Quand » artinya…",["kapan","di mana","siapa","bagaimana"],null,"quand = kapan."),
+]},
+];
+
+/* ============================ BAB 4 — Waktu ============================ */
+const NUMS=[[0,"zéro"],[1,"un / une"],[2,"deux"],[3,"trois"],[4,"quatre"],[5,"cinq"],[6,"six"],[7,"sept"],[8,"huit"],[9,"neuf"],[10,"dix"],[11,"onze"],[12,"douze"],[13,"treize"],[14,"quatorze"],[15,"quinze"],[16,"seize"],[17,"dix-sept"],[18,"dix-huit"],[19,"dix-neuf"],[20,"vingt"],[21,"vingt et un"],[22,"vingt-deux"],[23,"vingt-trois"],[30,"trente"],[40,"quarante"],[45,"quarante-cinq"],[50,"cinquante"],[60,"soixante"]];
+function lessonD(){return `<div class="lesson">
+<h1>📕 Bab 4 — Waktu & cuaca (le temps)</h1>
+<div class="mut">Jam · hari · bulan · tanggal · musim · cuaca</div>
+<div class="intro">💡 Kata <span class="fr">le temps</span> punya <b>dua arti</b>: <b>waktu</b> (<span class="fr">Je n'ai pas le temps</span> = aku tidak punya waktu) dan <b>cuaca</b> (<span class="fr">Quel temps fait-il ?</span> = bagaimana cuacanya?).</div>
+
+<h3>1. Angka untuk jam</h3>
+<div class="cg" style="grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px">${NUMS.map(n=>`<div class="cj" style="padding:5px 10px"><b>${n[0]}</b> = <span class="fr">${n[1]}</span></div>`).join("")}</div>
+
+<h3>2. Jam berapa? (l'heure)</h3>
+<div class="rule"><span class="fr">Quelle heure est-il ?</span> = Jam berapa? → <span class="fr">Il est … heure(s).</span><br>
+<span class="fr">Il est <b>une heure</b></span> (1 → tanpa s) · <span class="fr">Il est deux heure<b>s</b></span></div>
+<table class="t"><tr><th>Jam</th><th>Sehari-hari</th><th>Indonesia</th></tr>
+<tr><td>8:00</td><td class="fr">huit heures</td><td>jam delapan</td></tr>
+<tr><td>8:10</td><td class="fr">huit heures dix</td><td>jam delapan lewat sepuluh</td></tr>
+<tr><td>8:15</td><td class="fr">huit heures <b>et quart</b></td><td>jam delapan lewat seperempat</td></tr>
+<tr><td>8:30</td><td class="fr">huit heures <b>et demie</b></td><td>setengah sembilan ⚠️</td></tr>
+<tr><td>8:45</td><td class="fr"><b>neuf</b> heures <b>moins le quart</b></td><td>jam sembilan kurang seperempat</td></tr>
+<tr><td>8:50</td><td class="fr"><b>neuf</b> heures <b>moins dix</b></td><td>jam sembilan kurang sepuluh</td></tr>
+<tr><td>12:00</td><td class="fr"><b>midi</b></td><td>jam 12 siang</td></tr>
+<tr><td>00:00</td><td class="fr"><b>minuit</b></td><td>tengah malam</td></tr></table>
+<div class="trap">⚠️ <b>Hati-hati</b>: "setengah sembilan" dalam bahasa Indonesia = 8:30 = <span class="fr">huit heures et demie</span> (bukan neuf !). Bahasa Prancis menghitung <b>dari jam sebelumnya</b>.</div>
+<div class="rule">Di stasiun, toko, sekolah, dipakai <b>jam 24</b>: <span class="fr">14 h 30 = quatorze heures trente</span>, <span class="fr">19 h = dix-neuf heures</span>.<br>
+Sehari-hari: <span class="fr">deux heures <b>de l'après-midi</b></span>, <span class="fr">sept heures <b>du soir</b></span>, <span class="fr">huit heures <b>du matin</b></span>.<br>
+<span class="fr">À quelle heure ? — <b>À</b> huit heures.</span> = Jam berapa? — Jam delapan.</div>
+
+<h3>3. Bagian hari & kata waktu</h3>
+<table class="t"><tr><td class="fr">le matin</td><td>pagi</td><td class="fr">aujourd'hui</td><td>hari ini</td></tr>
+<tr><td class="fr">midi</td><td>tengah hari</td><td class="fr">hier</td><td>kemarin</td></tr>
+<tr><td class="fr">l'après-midi</td><td>siang / sore</td><td class="fr">demain</td><td>besok</td></tr>
+<tr><td class="fr">le soir</td><td>malam (sebelum tidur)</td><td class="fr">maintenant</td><td>sekarang</td></tr>
+<tr><td class="fr">la nuit</td><td>malam (waktu tidur)</td><td class="fr">tôt / tard</td><td>pagi-pagi / terlambat, larut</td></tr>
+<tr><td class="fr">ce matin / ce soir</td><td>pagi ini / malam ini</td><td class="fr">toujours · souvent · parfois</td><td>selalu · sering · kadang-kadang</td></tr></table>
+
+<h3>4. Hari (les jours)</h3>
+<table class="t"><tr><td class="fr">lundi</td><td>Senin</td><td class="fr">vendredi</td><td>Jumat</td></tr>
+<tr><td class="fr">mardi</td><td>Selasa</td><td class="fr">samedi</td><td>Sabtu</td></tr>
+<tr><td class="fr">mercredi</td><td>Rabu</td><td class="fr">dimanche</td><td>Minggu</td></tr>
+<tr><td class="fr">jeudi</td><td>Kamis</td><td></td><td></td></tr></table>
+<div class="rule">Ditulis dengan <b>huruf kecil</b>. <span class="fr">lundi</span> = Senin ini / depan · <span class="fr"><b>le</b> lundi</span> = setiap Senin. <span class="fr">une semaine</span> = seminggu · <span class="fr">le week-end</span> = akhir pekan.</div>
+
+<h3>5. Bulan (les mois) & tanggal</h3>
+<table class="t"><tr><td class="fr">janvier</td><td>Januari</td><td class="fr">juillet</td><td>Juli</td></tr>
+<tr><td class="fr">février</td><td>Februari</td><td class="fr">août</td><td>Agustus</td></tr>
+<tr><td class="fr">mars</td><td>Maret</td><td class="fr">septembre</td><td>September</td></tr>
+<tr><td class="fr">avril</td><td>April</td><td class="fr">octobre</td><td>Oktober</td></tr>
+<tr><td class="fr">mai</td><td>Mei</td><td class="fr">novembre</td><td>November</td></tr>
+<tr><td class="fr">juin</td><td>Juni</td><td class="fr">décembre</td><td>Desember</td></tr></table>
+<div class="rule"><b>en</b> + bulan: <span class="fr">en juillet</span> = di bulan Juli.<br>
+Tanggal: <span class="fr"><b>le</b> 23 novembre</span> (le vingt-trois novembre). Tanggal 1 = <span class="fr">le <b>premier</b> mai (le 1<sup>er</sup> mai)</span>.<br>
+<span class="fr">Quelle est la date aujourd'hui ? — Nous sommes le lundi 23 novembre.</span> (atau: <span class="fr">On est le 23.</span>)<br>
+Tahun: <span class="fr">en 2026</span> (en deux mille vingt-six).</div>
+
+<h3>6. Musim (les saisons)</h3>
+<div class="intro">Indonesia punya 2 musim (kemarau & hujan). Prancis punya <b>4 musim</b>:</div>
+<table class="t"><tr><th>Musim</th><th>Indonesia</th><th>Bulan (kira-kira)</th><th>"di musim…"</th></tr>
+<tr><td class="fr">le printemps 🌸</td><td>musim semi</td><td>Maret – Juni</td><td class="fr"><b>au</b> printemps</td></tr>
+<tr><td class="fr">l'été ☀️</td><td>musim panas</td><td>Juni – September</td><td class="fr"><b>en</b> été</td></tr>
+<tr><td class="fr">l'automne 🍂</td><td>musim gugur</td><td>September – Desember</td><td class="fr"><b>en</b> automne</td></tr>
+<tr><td class="fr">l'hiver ❄️</td><td>musim dingin</td><td>Desember – Maret</td><td class="fr"><b>en</b> hiver</td></tr></table>
+<div class="trap">⚠️ <span class="fr"><b>au</b> printemps</span> tapi <span class="fr"><b>en</b> été, <b>en</b> automne, <b>en</b> hiver</span> (yang mulai dengan vokal/h).</div>
+
+<h3>7. Cuaca (la météo)</h3>
+<p><span class="fr">Quel temps fait-il ?</span> = Bagaimana cuacanya?</p>
+<table class="t"><tr><td class="fr">Il fait beau. ☀️</td><td>Cuacanya cerah / bagus.</td></tr>
+<tr><td class="fr">Il fait mauvais.</td><td>Cuacanya buruk.</td></tr>
+<tr><td class="fr">Il fait chaud. 🥵</td><td>Panas.</td></tr>
+<tr><td class="fr">Il fait froid. 🥶</td><td>Dingin.</td></tr>
+<tr><td class="fr">Il fait doux.</td><td>Sejuk / hangat nyaman.</td></tr>
+<tr><td class="fr">Il pleut. 🌧️</td><td>Hujan.</td></tr>
+<tr><td class="fr">Il neige. 🌨️</td><td>Salju turun.</td></tr>
+<tr><td class="fr">Il y a du soleil / du vent / des nuages.</td><td>Ada matahari / berangin / berawan.</td></tr>
+<tr><td class="fr">Il y a de l'orage. ⛈️</td><td>Ada badai petir.</td></tr>
+<tr><td class="fr">Il fait 5 degrés.</td><td>Suhunya 5 derajat.</td></tr></table>
+<div class="rule">Cuaca selalu memakai <b>il</b> (tanpa orang): <span class="fr">il fait, il pleut, il neige, il y a</span>.</div>
+
+<h3>8. Lamanya waktu</h3>
+<table class="t"><tr><td class="fr">une minute · une heure · un jour · une semaine · un mois · un an</td><td>semenit · sejam · sehari · seminggu · sebulan · setahun</td></tr>
+<tr><td class="fr">depuis</td><td>sejak / sudah … : <span class="fr">J'habite en France depuis novembre.</span></td></tr>
+<tr><td class="fr">dans</td><td>… lagi: <span class="fr">Je pars dans deux jours.</span> = 2 hari lagi</td></tr>
+<tr><td class="fr">il y a</td><td>… yang lalu: <span class="fr">il y a deux jours</span> = 2 hari yang lalu</td></tr>
+<tr><td class="fr">pendant</td><td>selama: <span class="fr">Je dors pendant huit heures.</span></td></tr></table>
+</div>`}
+
+const WAKTU=[
+{t:"Angka",d:"Tulis angka dengan huruf (bahasa Prancis).",q:[
+ F("12 = ___","douze","d…","12 = douze."),
+ F("15 = ___","quinze","q…","15 = quinze."),
+ F("20 = ___","vingt","v…","20 = vingt (gt tidak dibaca)."),
+ F("30 = ___","trente","t…","30 = trente."),
+ F("45 = ___",["quarante-cinq","quarante cinq"],"40 + 5","45 = quarante-cinq."),
+ F("11 = ___","onze","o…","11 = onze."),
+ F("16 = ___","seize","s…","16 = seize."),
+ F("50 = ___","cinquante","c…","50 = cinquante."),
+]},
+{t:"Jam berapa? (pilihan)",d:"Pilih jawaban yang benar.",q:[
+ M("8:00",["Il est huit heures.","Il est huit.","Il est heure huit.","Il a huit heures."],null,"Il est + angka + <b>heures</b>."),
+ M("8:15",["Il est huit heures et quart.","Il est huit heures moins le quart.","Il est huit heures et demie.","Il est quinze huit."],null,":15 = <b>et quart</b>."),
+ M("8:30",["Il est huit heures et demie.","Il est neuf heures et demie.","Il est huit heures et quart.","Il est neuf heures moins demie."],null,":30 = <b>et demie</b>. Hati-hati: setengah sembilan = 8:30 = <b>huit</b> heures et demie."),
+ M("8:45",["Il est neuf heures moins le quart.","Il est huit heures moins le quart.","Il est huit heures et quart.","Il est neuf heures et quart."],null,":45 = jam berikutnya <b>moins le quart</b>."),
+ M("12:00 (siang)",["Il est midi.","Il est minuit.","Il est douze.","Il est matin."],null,"jam 12 siang = <b>midi</b>."),
+ M("00:00",["Il est minuit.","Il est midi.","Il est zéro.","Il est nuit."],null,"tengah malam = <b>minuit</b>."),
+ M("1:00",["Il est une heure.","Il est un heure.","Il est une heures.","Il est un."],null,"heure = pr → <b>une</b> heure (tanpa s)."),
+ M("9:50",["Il est dix heures moins dix.","Il est neuf heures moins dix.","Il est dix heures et dix.","Il est neuf heures moins cinquante."],null,"9:50 = 10 kurang 10 = <b>dix heures moins dix</b>."),
+]},
+{t:"Jam berapa? (tulis)",d:"Lengkapi.",q:[
+ F("7:10 → Il est sept heures ___.","dix","+10","7:10 = sept heures <b>dix</b>."),
+ F("3:30 → Il est trois heures et ___.","demie","setengah","3:30 = trois heures <b>et demie</b>."),
+ F("6:15 → Il est six heures et ___.","quart","seperempat","6:15 = six heures <b>et quart</b>."),
+ F("10:45 → Il est onze heures moins le ___.","quart","seperempat","10:45 = onze heures <b>moins le quart</b>."),
+ F("4:55 → Il est cinq heures ___ cinq.","moins","kurang","4:55 = cinq heures <b>moins</b> cinq."),
+ F("12:00 siang → Il est ___.","midi","tengah hari","<b>midi</b>."),
+ F("1:00 → Il est une ___.","heure","tanpa s","une <b>heure</b> (1 → tanpa s)."),
+ F("14:30 (resmi) → Il est quatorze heures ___.","trente","30","Jam resmi: quatorze heures <b>trente</b>."),
+]},
+{t:"Hari dalam seminggu",d:"Tulis nama hari dalam bahasa Prancis (huruf kecil).",q:[
+ F("Senin = ___","lundi","l…","Senin = lundi."),
+ F("Selasa = ___","mardi","m…","Selasa = mardi."),
+ F("Rabu = ___","mercredi","m…","Rabu = mercredi."),
+ F("Kamis = ___","jeudi","j…","Kamis = jeudi."),
+ F("Jumat = ___","vendredi","v…","Jumat = vendredi."),
+ F("Sabtu = ___","samedi","s…","Sabtu = samedi."),
+ F("Minggu = ___","dimanche","d…","Minggu = dimanche."),
+ M("Hari sesudah jeudi = ?",["vendredi","mercredi","samedi","mardi"],null,"jeudi (Kamis) → <b>vendredi</b> (Jumat)."),
+]},
+{t:"Bulan",d:"Tulis nama bulan dalam bahasa Prancis.",q:[
+ F("Januari = ___","janvier","j…","janvier."),
+ F("Februari = ___","février","f…","février."),
+ F("Maret = ___","mars","m…","mars."),
+ F("April = ___","avril","a…","avril."),
+ F("Mei = ___","mai","m…","mai."),
+ F("Juni = ___","juin","j…","juin."),
+ F("Juli = ___","juillet","j…","juillet (ll)."),
+ F("Agustus = ___","août","a…","août (dengan û)."),
+ F("September = ___","septembre","s…","septembre."),
+ F("Oktober = ___","octobre","o…","octobre (dengan c)."),
+ F("November = ___","novembre","n…","novembre."),
+ F("Desember = ___","décembre","d…","décembre (dengan é)."),
+]},
+{t:"Musim",d:"Pilih jawaban yang benar.",q:[
+ M("musim semi = ?",["le printemps","l'été","l'automne","l'hiver"],null,"musim semi = le printemps 🌸."),
+ M("musim panas = ?",["l'été","le printemps","l'automne","l'hiver"],null,"musim panas = l'été ☀️."),
+ M("musim gugur = ?",["l'automne","l'été","le printemps","l'hiver"],null,"musim gugur = l'automne 🍂."),
+ M("musim dingin = ?",["l'hiver","l'automne","l'été","le printemps"],null,"musim dingin = l'hiver ❄️."),
+ M("Mana yang benar?",["au printemps","en printemps","à printemps","dans printemps"],null,"<b>au</b> printemps (satu-satunya dengan au)."),
+ M("Mana yang benar?",["en hiver","au hiver","à hiver","dans le hiver"],null,"<b>en</b> hiver, en été, en automne."),
+ M("Di Prancis, Januari adalah…",["l'hiver","l'été","le printemps","l'automne"],null,"Desember – Maret = <b>l'hiver</b>."),
+ M("Di Prancis, Juli adalah…",["l'été","l'hiver","l'automne","le printemps"],null,"Juni – September = <b>l'été</b>."),
+]},
+{t:"Cuaca: artinya",d:"Pilih arti yang benar.",q:[
+ M("Il pleut.",["Hujan.","Salju turun.","Panas.","Berangin."],null,"pleuvoir → il pleut = hujan."),
+ M("Il fait froid.",["Dingin.","Panas.","Cerah.","Berawan."],null,"froid = dingin."),
+ M("Il neige.",["Salju turun.","Hujan.","Dingin.","Berangin."],null,"neiger → il neige = salju turun."),
+ M("Il y a du vent.",["Berangin.","Ada matahari.","Berawan.","Hujan."],null,"le vent = angin."),
+ M("Il fait beau.",["Cuacanya cerah.","Cuacanya buruk.","Dingin.","Hujan."],null,"il fait beau = cerah / bagus."),
+ M("Il fait chaud.",["Panas.","Dingin.","Sejuk.","Hujan."],null,"chaud = panas."),
+ M("Il y a des nuages.",["Berawan.","Berangin.","Ada matahari.","Salju."],null,"les nuages = awan."),
+ M("Quel temps fait-il ?",["Bagaimana cuacanya?","Jam berapa sekarang?","Berapa lama?","Hari apa ini?"],null,"Quel temps fait-il ? = Bagaimana cuacanya?"),
+]},
+{t:"Cuaca: tulis",d:"Lengkapi.",q:[
+ F("Hujan → Il ___.","pleut","p…","Il <b>pleut</b>."),
+ F("Salju turun → Il ___.","neige","n…","Il <b>neige</b>."),
+ F("Panas → Il fait ___.","chaud","c…","Il fait <b>chaud</b>."),
+ F("Dingin → Il fait ___.","froid","f…","Il fait <b>froid</b>."),
+ F("Cerah → Il fait ___.","beau","b…","Il fait <b>beau</b>."),
+ F("Cuaca buruk → Il fait ___.","mauvais","m…","Il fait <b>mauvais</b>."),
+ F("Ada matahari → Il y a du ___.","soleil","s…","Il y a du <b>soleil</b>."),
+ F("Berangin → Il y a du ___.","vent","v…","Il y a du <b>vent</b>."),
+]},
+{t:"Tanggal",d:"Lengkapi atau pilih.",q:[
+ F("1 Mei → le ___ mai",["premier","1er"],"tanggal 1 khusus","Tanggal 1 = le <b>premier</b> (1<sup>er</sup>)."),
+ F("23 November → le ___ novembre",["vingt-trois","vingt trois","23"],"20 + 3","le <b>vingt-trois</b> novembre."),
+ M("Mana yang benar?",["Nous sommes le 14 juillet.","Nous sommes 14 juillet le.","Nous sommes juillet 14.","Nous sommes le juillet 14."],null,"Urutan: <b>le</b> + angka + bulan."),
+ M("Mana yang benar?",["lundi 3 mars","Lundi 3 Mars","le Lundi 3 Mars","Mars 3 lundi"],null,"Hari dan bulan ditulis dengan <b>huruf kecil</b>."),
+ M("« Quelle est la date aujourd'hui ? » artinya…",["Tanggal berapa hari ini?","Jam berapa sekarang?","Hari apa besok?","Bagaimana cuaca hari ini?"],null,"la date = tanggal."),
+ F("Di bulan Juli → ___ juillet","en","di + bulan","<b>en</b> + bulan: en juillet."),
+]},
+{t:"Bagian hari & kata waktu",d:"Pilih jawaban yang benar.",q:[
+ M("hari ini = ?",["aujourd'hui","hier","demain","maintenant"],null,"hari ini = aujourd'hui."),
+ M("kemarin = ?",["hier","demain","aujourd'hui","le soir"],null,"kemarin = hier."),
+ M("besok = ?",["demain","hier","maintenant","le matin"],null,"besok = demain."),
+ M("sekarang = ?",["maintenant","aujourd'hui","demain","toujours"],null,"sekarang = maintenant."),
+ M("pagi = ?",["le matin","le soir","la nuit","l'après-midi"],null,"pagi = le matin."),
+ M("malam (sebelum tidur) = ?",["le soir","la nuit","le matin","midi"],null,"le soir = malam (jam 18–23). la nuit = waktu tidur."),
+ M("siang / sore (setelah jam 12) = ?",["l'après-midi","le matin","le soir","minuit"],null,"l'après-midi = sesudah tengah hari."),
+ M("sering = ?",["souvent","toujours","parfois","jamais"],null,"souvent = sering · toujours = selalu · parfois = kadang-kadang."),
+]},
+{t:"depuis, dans, il y a, pendant",d:"Pilih jawaban yang benar.",q:[
+ M("Aku tinggal di Prancis sejak November. → J'habite en France ___ novembre.",["depuis","il y a","dans","pendant"],null,"sejak = <b>depuis</b>."),
+ M("Aku berangkat 2 hari lagi. → Je pars ___ deux jours.",["dans","depuis","il y a","pendant"],null,"… lagi (masa depan) = <b>dans</b>."),
+ M("Aku tidur selama 8 jam. → Je dors ___ huit heures.",["pendant","depuis","dans","il y a"],null,"selama = <b>pendant</b>."),
+ M("« il y a deux jours » artinya…",["2 hari yang lalu","2 hari lagi","sejak 2 hari","selama 2 hari"],null,"il y a + waktu = … yang lalu."),
+ M("seminggu = ?",["une semaine","un mois","un an","un jour"],null,"une semaine = seminggu."),
+ M("sebulan = ?",["un mois","une semaine","un an","une heure"],null,"un mois = sebulan."),
+ M("setahun = ?",["un an","un mois","une semaine","un jour"],null,"un an = setahun."),
+]},
+{t:"Susun kalimat 🧩",d:"Ketuk kata-kata dalam urutan yang benar.",q:[
+ O(["Il","est","huit","heures","et","demie"],"Il est huit heures et demie","8:30","Il est huit heures <b>et demie</b>."),
+ O(["Quel","temps","fait-il"],"Quel temps fait-il","bagaimana cuacanya","<b>Quel temps fait-il</b> ?"),
+ O(["Il","fait","froid","en","hiver"],["Il fait froid en hiver","En hiver il fait froid"],"cuaca + musim","Il fait froid <b>en</b> hiver."),
+ O(["Je","pars","lundi","matin"],["Je pars lundi matin"],"hari + bagian hari","Je pars lundi matin = aku berangkat Senin pagi."),
+ O(["À","quelle","heure","est-ce","que","tu","pars"],"À quelle heure est-ce que tu pars","jam berapa + est-ce que","<b>À quelle heure</b> est-ce que tu pars ?"),
+ O(["Il","pleut","aujourd'hui"],["Il pleut aujourd'hui","Aujourd'hui il pleut"],"hujan hari ini","Il pleut aujourd'hui."),
+]},
+{t:"Terjemahan ID → FR",d:"Terjemahkan ke bahasa Prancis.",q:[
+ T("Jam berapa sekarang?",["quelle heure est-il","il est quelle heure","quelle heure il est"],"heure = pr","Quelle heure est-il ?"),
+ T("Sekarang jam delapan.",["il est huit heures","il est 8 heures","il est 8h","il est 8 h","il est huit heures maintenant","il est maintenant huit heures"],"il est …","Il est huit heures."),
+ T("Hari ini panas.",["il fait chaud aujourd'hui","aujourd'hui il fait chaud"],"il fait …","Aujourd'hui, il fait chaud."),
+ T("Hujan.",["il pleut"],"pleuvoir","Il pleut."),
+ T("Aku suka musim panas.",["j'aime l'été"],"l'été","J'aime l'été."),
+ T("Besok hari Sabtu.",["demain c'est samedi","demain on est samedi","demain nous sommes samedi","demain ce sera samedi"],"c'est …","Demain, c'est samedi."),
+ T("Ulang tahunku tanggal 5 Mei.",["mon anniversaire est le 5 mai","mon anniversaire c'est le 5 mai","mon anniversaire est le cinq mai","mon anniversaire c'est le cinq mai"],"ulang tahun = l'anniversaire (lk)","Mon anniversaire est <b>le</b> 5 mai."),
+ T("Di musim dingin sangat dingin.",["en hiver il fait très froid","il fait très froid en hiver"],"en hiver · très = sangat","En hiver, il fait très froid."),
+]},
+{t:"Terjemahan FR → ID",d:"Pilih terjemahan yang benar.",q:[
+ M("Je n'ai pas le temps.",["Aku tidak punya waktu.","Cuacanya buruk.","Aku tidak tahu jam berapa.","Aku tidak suka cuaca ini."],null,"le temps = waktu (juga cuaca). avoir le temps = punya waktu."),
+ M("Il fait beau aujourd'hui.",["Cuaca cerah hari ini.","Hari ini hujan.","Besok cerah.","Kemarin cerah."],null,"il fait beau = cerah · aujourd'hui = hari ini."),
+ M("On se voit demain soir ?",["Kita bertemu besok malam?","Kita bertemu kemarin malam?","Kita bertemu besok pagi?","Kita bertemu malam ini?"],null,"demain soir = besok malam."),
+ M("Le magasin ferme à dix-neuf heures.",["Toko tutup jam 7 malam.","Toko tutup jam 9 pagi.","Toko buka jam 7 malam.","Toko tutup jam 10."],null,"19 h = jam 7 malam · fermer = tutup."),
+ M("Il est midi et demi.",["Jam 12.30 siang.","Jam 00.30.","Jam 12.15.","Jam 11.30."],null,"midi = 12 siang · et demi = lewat 30."),
+ M("En automne, il pleut souvent.",["Di musim gugur sering hujan.","Di musim dingin sering hujan.","Di musim gugur jarang hujan.","Di musim semi sering hujan."],null,"automne = musim gugur · souvent = sering."),
+]},
+{t:"Ulangan besar 🏆",d:"Campuran semua: jam, hari, bulan, musim, cuaca.",q:[
+ F("9:15 → Il est neuf heures et ___.","quart","seperempat","et <b>quart</b>."),
+ M("musim dingin = ?",["l'hiver","l'été","l'automne","le printemps"],null,"l'hiver."),
+ F("Jumat = ___","vendredi","v…","vendredi."),
+ F("Hujan → Il ___.","pleut","p…","il pleut."),
+ M("Mana yang benar?",["au printemps","en printemps","à le printemps","dans printemps"],null,"<b>au</b> printemps."),
+ F("Agustus = ___","août","a…","août."),
+ T("Cuacanya dingin.",["il fait froid"],"il fait …","Il fait froid."),
+ M("11:45",["Il est midi moins le quart.","Il est onze heures moins le quart.","Il est onze heures et quart.","Il est midi et quart."],null,"11:45 = jam 12 kurang seperempat = <b>midi moins le quart</b>."),
+ F("besok = ___","demain","d…","demain."),
+ M("« depuis » artinya…",["sejak","yang lalu","… lagi","selama"],null,"depuis = sejak."),
+]},
+];
+
+/* ============================ BAB 5 — Kata ganti tonik ============================ */
+function lessonE(){return `<div class="lesson">
+<h1>📓 Bab 5 — Kata ganti tonik (moi, toi, lui…)</h1>
+<div class="mut">Bentuk kuat dari kata ganti orang</div>
+<table class="t"><tr><th>subjek</th><th>tonik</th><th>Indonesia</th></tr>
+<tr><td>je</td><td class="fr">moi</td><td>aku</td></tr>
+<tr><td>tu</td><td class="fr">toi</td><td>kamu</td></tr>
+<tr><td>il</td><td class="fr">lui</td><td>dia (laki-laki)</td></tr>
+<tr><td>elle</td><td class="fr">elle</td><td>dia (perempuan)</td></tr>
+<tr><td>nous</td><td class="fr">nous</td><td>kami / kita</td></tr>
+<tr><td>vous</td><td class="fr">vous</td><td>kalian / Anda</td></tr>
+<tr><td>ils</td><td class="fr">eux</td><td>mereka (lk / campuran)</td></tr>
+<tr><td>elles</td><td class="fr">elles</td><td>mereka (perempuan)</td></tr></table>
+<div class="intro">💡 Hanya 4 yang berbeda dari subjek: <b>moi, toi, lui, eux</b>. Yang lain sama: elle, nous, vous, elles.<br>
+<b>je, tu, il, ils</b> selalu butuh kata kerja (<span class="fr">je parle</span>). <b>moi, toi, lui, eux</b> bisa berdiri sendiri: <span class="fr">— Qui ? — Moi !</span></div>
+
+<h3>Kapan dipakai? 8 situasi</h3>
+<p><b>1. Penekanan</b> (kalau aku…, aku sendiri…):</p>
+<div class="rule"><span class="fr"><b>Moi</b>, je suis indonésienne. <b>Lui</b>, il est français.</span><br>Kata ganti subjek <b>tetap ada</b>: <span class="fr">Moi, <b>je</b> suis…</span> (bukan "Moi suis").</div>
+<p><b>2. Sesudah kata depan</b>: avec, pour, sans, chez, à, de, devant, derrière, à côté de…</p>
+<div class="rule"><span class="fr">avec moi</span> = denganku · <span class="fr">pour toi</span> = untukmu · <span class="fr">sans lui</span> = tanpa dia · <span class="fr">devant elle</span> = di depannya<br>
+<span class="fr"><b>chez</b> moi</span> = di rumahku · <span class="fr">chez nous</span> = di rumah kami · <span class="fr">chez eux</span> = di rumah mereka · <span class="fr">Je rentre chez moi.</span> = Aku pulang ke rumah.</div>
+<p><b>3. Sesudah c'est / ce sont</b>:</p>
+<div class="rule"><span class="fr">— Qui est là ? — C'est <b>moi</b> !</span> · <span class="fr">C'est <b>lui</b>, mon frère.</span> · <span class="fr">Ce sont <b>eux</b>.</span> (lisan: <span class="fr">c'est eux</span>)</div>
+<p><b>4. Jawaban pendek</b> (tanpa kata kerja):</p>
+<div class="rule"><span class="fr">— Qui veut du gâteau ? — <b>Moi</b> !</span> · <span class="fr">Ça va, et <b>toi</b> ?</span><br>
+<span class="fr">— J'aime le thé. — <b>Moi aussi</b>.</span> = Aku juga.<br>
+<span class="fr">— Je n'aime pas le froid. — <b>Moi non plus</b>.</span> = Aku juga tidak.</div>
+<div class="trap">⚠️ Setuju dengan kalimat <b>negatif</b> → <span class="fr">moi <b>non plus</b></span> (bukan "moi aussi").</div>
+<p><b>5. Subjek ganda</b>:</p>
+<div class="rule"><span class="fr"><b>Toi et moi</b>, nous sommes amies.</span> · <span class="fr"><b>Paul et moi</b>, nous dansons.</span> · <span class="fr"><b>Lui et elle</b>, ils sont mariés.</span><br>
+X + moi = <b>nous</b> · X + toi = <b>vous</b> · lui + elle = <b>ils</b></div>
+<p><b>6. Perbandingan</b> (sesudah que, comme):</p>
+<div class="rule"><span class="fr">Il est plus grand que <b>moi</b>.</span> = Dia lebih tinggi dariku. · <span class="fr">Elle est comme <b>toi</b>.</span> = Dia seperti kamu.</div>
+<p><b>7. Kepemilikan: à + tonik</b>:</p>
+<div class="rule"><span class="fr">Ce livre est <b>à moi</b>.</span> = Buku ini punyaku. · <span class="fr">C'est à toi ?</span> = Ini punyamu? · <span class="fr">La voiture est à eux.</span></div>
+<p><b>8. -même(s) = sendiri</b>:</p>
+<div class="rule"><span class="fr">moi-même</span> (aku sendiri) · <span class="fr">toi-même · lui-même · elle-même · nous-mêmes · vous-même(s) · eux-mêmes · elles-mêmes</span><br>
+<span class="fr">Je fais le gâteau moi-même.</span> = Aku membuat kuenya sendiri.</div>
+<p><b>Bonus: perintah</b> (imperatif positif) → <span class="fr">moi, toi</span> sesudah kata kerja:</p>
+<div class="rule"><span class="fr">Écoute-<b>moi</b> !</span> = Dengarkan aku! · <span class="fr">Donne-<b>moi</b> de l'eau.</span> · <span class="fr">Excuse-<b>moi</b>.</span> = Maaf.<br>
+Negatif → kembali ke <b>me</b> sebelum kata kerja: <span class="fr">Ne <b>me</b> regarde pas !</span></div>
+</div>`}
+
+const TONIK=[
+{t:"Bentuk tonik",d:"Tulis bentuk tonik.",q:[
+ F("je → ___","moi","m…","je → <b>moi</b>."),
+ F("tu → ___","toi","t…","tu → <b>toi</b>."),
+ F("il → ___","lui","l…","il → <b>lui</b>."),
+ F("elle → ___","elle","sama","elle → <b>elle</b> (sama)."),
+ F("nous → ___","nous","sama","nous → <b>nous</b> (sama)."),
+ F("vous → ___","vous","sama","vous → <b>vous</b> (sama)."),
+ F("ils → ___","eux","e…","ils → <b>eux</b>."),
+ F("elles → ___","elles","sama","elles → <b>elles</b> (sama)."),
+]},
+{t:"Sesudah kata depan",d:"Lengkapi dengan kata ganti tonik.",q:[
+ F("denganku → avec ___","moi","aku","avec <b>moi</b>."),
+ F("untukmu → pour ___","toi","kamu","pour <b>toi</b>."),
+ F("di rumahnya (lk) → chez ___","lui","dia lk","chez <b>lui</b>."),
+ F("tanpa dia (pr) → sans ___","elle","dia pr","sans <b>elle</b>."),
+ F("di rumah kami → chez ___","nous","kami","chez <b>nous</b>."),
+ F("bersama kalian → avec ___","vous","kalian","avec <b>vous</b>."),
+ F("untuk mereka (lk) → pour ___","eux","mereka lk","pour <b>eux</b>."),
+ F("di depan mereka (pr) → devant ___","elles","mereka pr","devant <b>elles</b>."),
+]},
+{t:"Penekanan",d:"Lengkapi dengan kata ganti tonik.",q:[
+ F("___, je suis indonésienne.","moi","je → ?","<b>Moi</b>, je…"),
+ F("___, tu es française ?","toi","tu → ?","<b>Toi</b>, tu…"),
+ F("Paul ? ___, il aime le foot.","lui","il → ?","<b>Lui</b>, il…"),
+ F("Marie ? ___, elle préfère la danse.","elle","elle → ?","<b>Elle</b>, elle…"),
+ F("___, nous habitons à Lyon.","nous","nous → ?","<b>Nous</b>, nous…"),
+ F("Paul et Tom ? ___, ils sont en vacances.","eux","ils → ?","<b>Eux</b>, ils…"),
+ F("Marie et Léa ? ___, elles dansent.","elles","elles → ?","<b>Elles</b>, elles…"),
+]},
+{t:"C'est moi, c'est lui…",d:"Lengkapi.",q:[
+ F("— Qui est là ? — C'est ___ ! (aku)","moi","c'est + tonik","C'est <b>moi</b> !"),
+ F("C'est ___ qui paies ? (kamu)","toi","kamu","C'est <b>toi</b> qui paies ?"),
+ F("Regarde, c'est ___ ! (dia lk)","lui","dia lk","C'est <b>lui</b> !"),
+ F("C'est ___, ma sœur. (dia pr)","elle","dia pr","C'est <b>elle</b>."),
+ F("Ce sont ___, mes parents. (mereka)","eux","mereka campuran","Ce sont <b>eux</b> (parents = campuran → eux)."),
+ F("C'est ___ qui avons gagné ! (kami)","nous","kami","C'est <b>nous</b> qui avons gagné !"),
+]},
+{t:"Moi aussi / moi non plus",d:"Pilih jawaban yang benar.",q:[
+ M("— J'aime le chocolat. — ___ ! (aku juga)",["Moi aussi","Moi non plus","Moi si","Je aussi"],null,"Setuju dengan kalimat positif → <b>moi aussi</b>."),
+ M("— Je n'aime pas le froid. — ___ ! (aku juga tidak)",["Moi non plus","Moi aussi","Moi pas","Je non plus"],null,"Setuju dengan kalimat negatif → <b>moi non plus</b>."),
+ M("— Je suis fatiguée. — ___ (kami juga)",["Nous aussi","Nous non plus","Moi non plus","Nous si"],null,"positif → <b>nous aussi</b>."),
+ M("— Je ne parle pas chinois. — ___ (dia lk juga tidak)",["Lui non plus","Il non plus","Lui aussi","Lui pas"],null,"negatif + dia lk → <b>lui non plus</b> (tonik, bukan il)."),
+ M("— Qui veut du gâteau ? — ___ !",["Moi","Je","Me","Mon"],null,"Jawaban pendek tanpa kata kerja → <b>moi</b>."),
+ M("— Ça va, merci. Et ___ ?",["toi","tu","te","ton"],null,"Et <b>toi</b> ? = Dan kamu?"),
+]},
+{t:"Pilih: tonik atau bukan?",d:"Pilih kata yang benar.",q:[
+ M("Tu viens avec ___ ?",["moi","je","me","mon"],null,"sesudah avec → <b>moi</b>."),
+ M("Ce cadeau est pour ___ . (dia lk)",["lui","il","le","son"],null,"sesudah pour → <b>lui</b>."),
+ M("Je rentre chez ___ . (aku)",["moi","je","me","ma"],null,"chez <b>moi</b> = (ke) rumahku."),
+ M("Elle danse avec ___ . (mereka lk)",["eux","ils","leur","les"],null,"sesudah avec → <b>eux</b>."),
+ M("Je pense à ___ . (kamu)",["toi","tu","te","ton"],null,"penser à + tonik → à <b>toi</b>."),
+ M("Il est assis devant ___ . (aku)",["moi","je","me","mes"],null,"sesudah devant → <b>moi</b>."),
+ M("On part sans ___ . (dia pr)",["elle","la","sa","lui"],null,"sesudah sans → <b>elle</b>."),
+]},
+{t:"Subjek ganda",d:"Lengkapi.",q:[
+ F("Toi et moi, ___ sommes amies.","nous","X + moi","X + moi = <b>nous</b>."),
+ F("Paul et toi, ___ êtes en retard.","vous","X + toi","X + toi = <b>vous</b>."),
+ F("Lui et elle, ___ sont mariés.","ils","campuran","lui + elle = campuran → <b>ils</b>."),
+ F("Marie et moi, ___ dansons.","nous","X + moi","X + moi = <b>nous</b>."),
+ F("Elle et sa sœur, ___ sont là.","elles","semua pr","semua perempuan → <b>elles</b>."),
+ F("___ et moi, nous parlons. (kamu)","toi","tonik","Subjek ganda memakai tonik: <b>toi</b> et moi."),
+]},
+{t:"Perbandingan",d:"Lengkapi dengan kata ganti tonik.",q:[
+ F("Il est plus grand que ___ . (aku)","moi","que + tonik","plus grand que <b>moi</b>."),
+ F("Tu es comme ___ . (dia pr)","elle","comme + tonik","comme <b>elle</b>."),
+ F("Elle est plus âgée que ___ . (kamu)","toi","que + tonik","que <b>toi</b>."),
+ F("Nous sommes plus rapides qu'___ . (mereka lk)","eux","qu' + eux","qu'<b>eux</b>."),
+ F("Je suis comme ___ . (dia lk)","lui","comme + tonik","comme <b>lui</b>."),
+]},
+{t:"Punya siapa? (à + tonik)",d:"Lengkapi.",q:[
+ F("Ce livre est à ___ . (punyaku)","moi","à + tonik","à <b>moi</b> = punyaku."),
+ F("Ce sac est à ___ ? (punyamu)","toi","à + tonik","à <b>toi</b> = punyamu."),
+ F("La voiture est à ___ . (dia lk)","lui","à + tonik","à <b>lui</b>."),
+ F("Ces clés sont à ___ . (dia pr)","elle","à + tonik","à <b>elle</b>."),
+ F("Cette maison est à ___ . (kami)","nous","à + tonik","à <b>nous</b>."),
+ F("Les vélos sont à ___ . (mereka lk)","eux","à + tonik","à <b>eux</b>."),
+ M("« C'est à moi » artinya…",["Ini punyaku.","Ini rumahku.","Ini aku.","Aku di sini."],null,"être à + tonik = milik."),
+]},
+{t:"-même = sendiri",d:"Lengkapi.",q:[
+ F("Je fais le gâteau ___ . (aku sendiri)",["moi-même","moi même"],"moi + même","<b>moi-même</b>."),
+ F("Tu le fais toi-___ ?","même","-même","toi-<b>même</b>."),
+ F("Elle écrit la lettre ___ . (dia sendiri)",["elle-même","elle même"],"elle + même","<b>elle-même</b>."),
+ F("Nous payons ___ . (kami sendiri)",["nous-mêmes","nous mêmes"],"jamak → -mêmes","Jamak: <b>nous-mêmes</b> (dengan s)."),
+ F("Ils le font ___ . (mereka sendiri)",["eux-mêmes","eux mêmes"],"eux + mêmes","<b>eux-mêmes</b> (dengan s)."),
+]},
+{t:"Perintah: Écoute-moi !",d:"Pilih jawaban yang benar.",q:[
+ M("Dengarkan aku! (écouter)",["Écoute-moi !","Écoute-me !","Écoute-je !","Me écoute !"],null,"Perintah positif → kata kerja-<b>moi</b>."),
+ M("Berikan aku air. (donner)",["Donne-moi de l'eau.","Donne-me de l'eau.","Moi donne de l'eau.","Donne-je de l'eau."],null,"Donne-<b>moi</b>."),
+ M("Maafkan aku. (excuser)",["Excuse-moi.","Excuse-me.","Excuse-je.","Moi excuse."],null,"Excuse-<b>moi</b> = maaf."),
+ M("Tunggu aku! (attendre)",["Attends-moi !","Attends-me !","Moi attends !","Attends-je !"],null,"Attends-<b>moi</b> !"),
+ M("Mana yang benar? (negatif)",["Ne me regarde pas !","Ne regarde pas moi !","Ne regarde-moi pas !","Regarde-moi ne pas !"],null,"Perintah negatif → <b>me</b> sebelum kata kerja: Ne me regarde pas."),
+]},
+{t:"Cari kalimat yang benar",d:"Hanya SATU kalimat yang benar.",q:[
+ M("Mana yang benar?",["Moi, je suis fatiguée.","Moi suis fatiguée.","Je, moi suis fatiguée.","Me, je suis fatiguée."],null,"Penekanan: <b>Moi, je</b> suis… (je tetap ada)."),
+ M("Mana yang benar?",["Il travaille avec moi.","Il travaille avec je.","Il travaille avec me.","Il travaille avec mon."],null,"avec + <b>moi</b>."),
+ M("Mana yang benar?",["C'est lui.","C'est il.","C'est le.","C'est son."],null,"c'est + <b>lui</b>."),
+ M("Mana yang benar?",["Eux, ils partent.","Ils, eux partent.","Leur, ils partent.","Les, ils partent."],null,"Penekanan: <b>Eux, ils</b>…"),
+ M("Mana yang benar?",["Je parle de toi.","Je parle de tu.","Je parle de te.","Je parle de ton."],null,"de + <b>toi</b>."),
+ M("Mana yang benar?",["Toi et moi, nous dansons.","Tu et je, nous dansons.","Toi et moi, dansons nous.","Te et me, nous dansons."],null,"<b>Toi et moi, nous</b> dansons."),
+]},
+{t:"Susun kalimat 🧩",d:"Ketuk kata-kata dalam urutan yang benar.",q:[
+ O(["Moi,","je","suis","indonésienne"],"Moi, je suis indonésienne","penekanan di awal","<b>Moi, je</b> suis indonésienne."),
+ O(["C'est","pour","toi"],"C'est pour toi","pour + tonik","C'est pour <b>toi</b>."),
+ O(["Toi","et","moi,","nous","sommes","amies"],["Toi et moi, nous sommes amies","Moi et toi, nous sommes amies"],"subjek ganda","Toi et moi, <b>nous</b> sommes amies."),
+ O(["Je","rentre","chez","moi"],"Je rentre chez moi","chez + tonik","Je rentre <b>chez moi</b> = aku pulang ke rumah."),
+ O(["Elle","est","plus","grande","que","lui"],"Elle est plus grande que lui","perbandingan","plus grande que <b>lui</b>."),
+ O(["Moi","non","plus"],"Moi non plus","aku juga tidak","<b>Moi non plus</b> = aku juga tidak."),
+]},
+{t:"Terjemahan ID → FR",d:"Terjemahkan ke bahasa Prancis.",q:[
+ T("Ini untukmu.",["c'est pour toi"],"pour + tonik","C'est pour <b>toi</b>."),
+ T("Aku juga!",["moi aussi"],"moi + aussi","<b>Moi aussi</b> !"),
+ T("Dia (laki-laki) tinggal bersamaku.",["il vit avec moi","il habite avec moi"],"avec + tonik","Il vit avec <b>moi</b>."),
+ T("Aku di rumah.",["je suis chez moi","je suis à la maison"],"chez + tonik","Je suis <b>chez moi</b>."),
+ T("Kalau aku, aku suka teh.",["moi j'aime le thé","moi je préfère le thé"],"penekanan: Moi, je…","<b>Moi</b>, j'aime le thé."),
+ T("Ini punyaku.",["c'est à moi"],"à + tonik","C'est <b>à moi</b>."),
+ T("Itu dia (perempuan)!",["c'est elle"],"c'est + tonik","C'est <b>elle</b> !"),
+ T("Kamu dan aku",["toi et moi","moi et toi"],"tonik","<b>toi et moi</b>."),
+]},
+{t:"Ulangan besar 🏆",d:"Campuran semua.",q:[
+ F("avec ___ (aku)","moi","tonik","avec <b>moi</b>."),
+ M("— Je n'ai pas faim. — ___ (aku juga tidak)",["Moi non plus","Moi aussi","Je non plus","Moi pas"],null,"negatif → <b>moi non plus</b>."),
+ F("chez ___ (mereka lk)","eux","ils → ?","chez <b>eux</b>."),
+ F("C'est ___ ! (dia lk)","lui","il → ?","C'est <b>lui</b>."),
+ M("Berikan aku roti.",["Donne-moi du pain.","Donne-me du pain.","Me donne du pain.","Donne-je du pain."],null,"Donne-<b>moi</b>."),
+ F("Ce stylo est à ___ ? (kamu)","toi","à + tonik","à <b>toi</b>."),
+ T("Aku juga.",["moi aussi"],"moi …","Moi aussi."),
+ F("Lui et moi, ___ partons.","nous","X + moi","X + moi = <b>nous</b>."),
+ F("Il est plus grand qu'___ . (dia pr)","elle","que + tonik","qu'<b>elle</b>."),
+ M("« chez nous » artinya…",["di rumah kami","untuk kami","dengan kami","tanpa kami"],null,"chez = di rumah."),
+]},
+];
+
+const TOPICS={konj:{name:"Bab 1 · Konjugasi",fr:"La conjugaison au présent",emoji:"📘",lesson:lessonA,ex:KONJ},
+              gram:{name:"Bab 2 · Tata bahasa",fr:"Pronoms · possessifs · démonstratifs · négation",emoji:"📗",lesson:lessonB,ex:GRAM},
+              tanya:{name:"Bab 3 · Bertanya",fr:"Poser une question",emoji:"📙",lesson:lessonC,ex:TANYA},
+              waktu:{name:"Bab 4 · Waktu & cuaca",fr:"L'heure · les jours · les saisons · la météo",emoji:"📕",lesson:lessonD,ex:WAKTU},
+              tonik:{name:"Bab 5 · Kata ganti tonik",fr:"Moi, toi, lui, elle…",emoji:"📓",lesson:lessonE,ex:TONIK}};
 
 /* ----------------------------- Answer checking ----------------------------- */
 function nrm(s){return String(s||"").toLowerCase().replace(/[’‘`´ʼ]/g,"'").replace(/œ/g,"oe").replace(/\s*'\s*/g,"'")
@@ -649,7 +1266,7 @@ function topbar(inEx){$("#top").innerHTML=`<div class="logo" onclick="${inEx?"le
 function topicStats(tp){const ex=TOPICS[tp].ex;let n=0;ex.forEach((e,i)=>{if(rec(tp,i).passed)n++});return n}
 function home(){RUN=null;topbar(false);scrollTo(0,0);
  $("#app").innerHTML=`<div class="card" style="background:linear-gradient(135deg,#fff,var(--rose))">
-  <h1>Revisi 📚✏️</h1><div>Ringkasan pelajaran dengan Mama + <b>30 latihan</b>.<br>
+  <h1>Revisi 📚✏️</h1><div>Ringkasan pelajaran dengan Mama + <b>${Object.values(TOPICS).reduce((n,T)=>n+T.ex.length,0)} latihan</b>.<br>
   Jawaban hanya muncul <b>di akhir</b> setiap latihan. Jika kesalahan <b>lebih dari 20%</b>, kamu harus <b>mengulang</b> latihan itu <b>tanpa bantuan</b> 💡 sampai berhasil. Semangat! 💪</div></div>
   ${Object.entries(TOPICS).map(([tp,T])=>{const n=topicStats(tp);return `<div class="card">
    <h2>${T.emoji} ${T.name} <span class="mut">— ${T.fr}</span></h2>
